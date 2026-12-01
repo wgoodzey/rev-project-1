@@ -1,32 +1,65 @@
 package com.revature.steps;
 
+import io.cucumber.java.BeforeAll;
 import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.platform.suite.api.ConfigurationParameter;
+import org.junit.platform.suite.api.IncludeEngines;
+import org.junit.platform.suite.api.SelectPackages;
+import org.junit.platform.suite.api.Suite;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
 
+import static io.cucumber.core.options.Constants.GLUE_PROPERTY_NAME;
+import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
+
+@Suite
+@IncludeEngines("cucumber")
+@SelectPackages("features")
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.revature")
+@ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty, html:reports/cucumber-report.html, junit:reports/cucumber-report.xml")
 public class LoginTests {
+    static WebDriver driver = null;
+
+    @BeforeAll
+    public static void setup() {
+        driver = new ChromeDriver();
+    }
+
+    @AfterAll
+    public static void teardown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+
     @Given("user is on the login page")
     public void userIsOnTheLoginPage() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+        driver.get("localhost:8080/login");
     }
 
     @When("user logs in with {string} and {string}")
-    public void userLogsInWithAnd(String arg0, String arg1) {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+    public void userLogsInWithAnd(String username, String password) {
+        WebElement usernameField = driver.findElement(By.id("usernameInput"));
+        usernameField.sendKeys(username);
+        WebElement passwordField = driver.findElement(By.id("passwordInput"));
+        passwordField.sendKeys(password + Keys.ENTER);
     }
 
     @Then("user is taken to homepage")
     public void userIsTakenToHomepage() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+        Assertions.assertEquals("Home", driver.getTitle());
     }
 
     @Then("user receives invalid credentials alert")
     public void userReceivesInvalidCredentialsAlert() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+        Assertions.assertEquals("Invalid credentials", driver.switchTo().alert().getText());
     }
 }

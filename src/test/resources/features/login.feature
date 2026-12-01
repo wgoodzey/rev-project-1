@@ -35,7 +35,7 @@ Feature: As a user I want to securely access my account so I can interact with t
   Scenario Outline: Users cannot login without their password
     Given user is on the login page
     When user logs in with "<existing username>" and "<non-matching password>"
-    Then user recieves invalid credentials alert
+    Then user receives invalid credentials alert
 
     Examples:
     |existing username|non-matching password|
@@ -46,7 +46,7 @@ Feature: As a user I want to securely access my account so I can interact with t
   Scenario Outline: Unregistered users cannot log in
     Given user is on the login page
     When user logs in with "<unregistered username>" and "<password>"
-    Then user recieves invalid credentials alert
+    Then user receives invalid credentials alert
 
     Examples:
     |unregistered username|password|

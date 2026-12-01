@@ -9,6 +9,10 @@ Feature: Moons should have valid names
       | moonName                      |
       | j                             |
       | Happy moon long name 12345678 |
+      | Moon_123                      |
+      | Moon-123                      |
+      | Moon 123                      |
+      | MOON_name-123                 |
 
   Scenario Outline: Moon names outside 1 to 30 characters should be invalid
     Given the user is on the Planetarium home page
@@ -19,3 +23,27 @@ Feature: Moons should have valid names
       | moonName                         |
       |                                  |
       | Sad moon name too long 123456789 |
+      | Moon!                            |
+      | Moon@123                         |
+
+  Scenario: Moon names should be unique
+    Given a moon named "Luna" already exists
+    When the moon name uniqueness is checked for "Europa"
+    Then the moon name should be considered unique
+
+  Scenario: Duplicate moon names should be invalid
+    Given a moon named "Luna" already exists
+    When the moon name uniqueness is checked for "Luna"
+    Then the moon name should be considered not unique
+
+  Scenario: Moons should be owned by the planet they are associated with
+    Given the user associates the moon with planet "Earth"
+    And the moon orbits planet "Earth"
+    When the moon ownership is checked
+    Then the moon should be owned by the associated planet
+
+  Scenario: Moons should not be owned by a different planet
+    Given the user associates the moon with planet "Earth"
+    And the moon orbits planet "Mars"
+    When the moon ownership is checked
+    Then the moon should not be owned by the associated planet

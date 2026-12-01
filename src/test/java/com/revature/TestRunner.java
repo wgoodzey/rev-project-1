@@ -1,6 +1,7 @@
 package com.revature;
 
 import com.revature.pom.Moon;
+import com.revature.pom.Planet;
 import org.junit.platform.suite.api.ConfigurationParameter;
 import org.junit.platform.suite.api.IncludeEngines;
 import org.junit.platform.suite.api.SelectPackages;
@@ -18,6 +19,7 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 public class TestRunner {
     public static WebDriver driver = null;
     public static Moon moon;
+    public static Planet planet;
     public static int screenshotCount;
     public static String currentScenario;
 }

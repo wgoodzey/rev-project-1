@@ -1,10 +1,12 @@
 package com.revature.pom;
 
-import com.revature.utils.NameValidation;
+import com.revature.utils.Validation;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+
+import java.util.Collection;
 
 public class Moon {
     private WebDriver driver;
@@ -41,6 +43,18 @@ public class Moon {
     }
 
     public boolean isMoonNameValid(String moonName) {
-        return NameValidation.isValidName(moonName);
+        return Validation.isValidName(moonName);
+    }
+
+    public boolean isMoonNameUnique(String moonName, Collection<String> existingNames) {
+        return Validation.isUniqueName(moonName, existingNames);
+    }
+
+    public boolean isOwnedByPlanet(String moonOrbitedPlanet, String expectedPlanet) {
+        if (moonOrbitedPlanet == null || expectedPlanet == null) {
+            return false;
+        }
+
+        return moonOrbitedPlanet.trim().equals(expectedPlanet.trim());
     }
 }

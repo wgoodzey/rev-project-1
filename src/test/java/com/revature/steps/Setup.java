@@ -1,21 +1,20 @@
 package com.revature.steps;
 
 import com.revature.pom.Moon;
+import com.revature.pom.Planet;
 import io.cucumber.java.Before;
 import io.cucumber.java.BeforeAll;
 import io.cucumber.java.Scenario;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import static com.revature.TestRunner.currentScenario;
-import static com.revature.TestRunner.driver;
-import static com.revature.TestRunner.moon;
-import static com.revature.TestRunner.screenshotCount;
+import static com.revature.TestRunner.*;
 
 public class Setup {
     @BeforeAll
     public static void setup() {
         driver = new ChromeDriver();
         moon = new Moon(driver);
+        planet = new Planet(driver);
     }
 
     @Before

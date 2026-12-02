@@ -17,6 +17,6 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty, html:reports/cucumber-report.html, junit:reports/cucumber-report.xml")
 public class TestRunner {
     public static WebDriver driver = null;
-    public static WebDriverWait wait;
+    public static WebDriverWait wait = null;
     public static Dashboard dashboard = null;
 }

@@ -1,7 +1,6 @@
 package com.revature;
 
-import com.revature.pom.Moon;
-import com.revature.pom.Planet;
+import com.revature.pom.Dashboard;
 import org.junit.platform.suite.api.ConfigurationParameter;
 import org.junit.platform.suite.api.IncludeEngines;
 import org.junit.platform.suite.api.SelectPackages;
@@ -18,6 +17,5 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty, html:reports/cucumber-report.html, junit:reports/cucumber-report.xml")
 public class TestRunner {
     public static WebDriver driver = null;
-    public static Moon moon;
-    public static Planet planet;
+    public static Dashboard dashboard = null;
 }

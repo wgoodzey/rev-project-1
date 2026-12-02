@@ -1,7 +1,6 @@
 package com.revature.steps;
 
 import io.cucumber.java.BeforeAll;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -11,11 +10,12 @@ import org.junit.platform.suite.api.ConfigurationParameter;
 import org.junit.platform.suite.api.IncludeEngines;
 import org.junit.platform.suite.api.SelectPackages;
 import org.junit.platform.suite.api.Suite;
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 import static io.cucumber.core.options.Constants.GLUE_PROPERTY_NAME;
 import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
@@ -42,7 +42,7 @@ public class LoginTests {
 
     @Given("user is on the login page")
     public void userIsOnTheLoginPage() {
-        driver.get("localhost:8080/login");
+        driver.get("http://localhost:8080");
     }
 
     @When("user logs in with {string} and {string}")
@@ -60,6 +60,10 @@ public class LoginTests {
 
     @Then("user receives invalid credentials alert")
     public void userReceivesInvalidCredentialsAlert() {
-        Assertions.assertEquals("Invalid credentials", driver.switchTo().alert().getText());
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        wait.until(ExpectedConditions.alertIsPresent());
+        Alert alert = driver.switchTo().alert();
+        Assertions.assertEquals("Invalid credentials", alert.getText());
+        alert.accept();
     }
 }

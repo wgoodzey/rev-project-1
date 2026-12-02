@@ -1,24 +1,17 @@
 package com.revature.utils;
 
-<<<<<<< Updated upstream
-import java.util.Collection;
-=======
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Collection;
 import java.util.Set;
->>>>>>> Stashed changes
 
 public class Validation {
     private static final int MIN_NAME_LENGTH = 1;
     private static final int MAX_NAME_LENGTH = 30;
     private static final String VALID_NAME_PATTERN = "[a-zA-Z0-9 _-]+";
-<<<<<<< Updated upstream
-=======
     private static final Set<String> RESERVED_NAMES = Set.of("Earth", "Mars", "Luna", "Titan");
->>>>>>> Stashed changes
 
     public static boolean isValidName(String celestialObject) {
         if (celestialObject == null) {
@@ -35,26 +28,16 @@ public class Validation {
             return false;
         }
 
-<<<<<<< Updated upstream
-=======
         String trimmedName = celestialObject.trim();
 
         if (isReservedName(trimmedName)) {
             return false;
         }
 
->>>>>>> Stashed changes
         if (existingNames == null || existingNames.isEmpty()) {
             return true;
         }
 
-<<<<<<< Updated upstream
-        String trimmedName = celestialObject.trim();
-
-        return existingNames.stream().noneMatch(existingName -> existingName.equals(trimmedName));
-    }
-
-=======
         return existingNames.stream().noneMatch(existingName -> existingName.equals(trimmedName));
     }
 
@@ -148,7 +131,6 @@ public class Validation {
         return false;
     }
 
->>>>>>> Stashed changes
     private static boolean hasValidLength(String celestialObject) {
         return celestialObject.length() >= MIN_NAME_LENGTH && celestialObject.length() <= MAX_NAME_LENGTH;
     }

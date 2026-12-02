@@ -50,14 +50,11 @@ public class PlanetNameTests {
         existingPlanetNames.add(existingPlanetName.trim());
     }
 
-<<<<<<< Updated upstream
-=======
     @Given("a planet named {string} already exists for user {string}")
     public void a_planet_named_already_exists_for_user(String existingPlanetName, String user) {
         existingPlanetNames.add(existingPlanetName.trim());
     }
 
->>>>>>> Stashed changes
     @When("the planet name uniqueness is checked for {string}")
     public void the_planet_name_uniqueness_is_checked_for(String planetName) {
         this.planetName = planetName;
@@ -65,8 +62,6 @@ public class PlanetNameTests {
         this.actualValidationResult = planet.isPlanetNameUnique(planetName, existingPlanetNames);
     }
 
-<<<<<<< Updated upstream
-=======
     @When("user {string} checks planet name uniqueness for {string}")
     public void user_checks_planet_name_uniqueness_for(String user, String planetName) {
         this.currentUser = user;
@@ -75,7 +70,6 @@ public class PlanetNameTests {
         this.actualValidationResult = planet.isPlanetNameUnique(planetName, existingPlanetNames);
     }
 
->>>>>>> Stashed changes
     @Then("the planet name should be considered unique")
     public void the_planet_name_should_be_considered_unique() {
         Assertions.assertTrue(actualValidationResult, "Expected unique planet name: " + planetName);

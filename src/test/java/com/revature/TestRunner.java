@@ -20,6 +20,4 @@ public class TestRunner {
     public static WebDriver driver = null;
     public static Moon moon;
     public static Planet planet;
-    public static int screenshotCount;
-    public static String currentScenario;
 }

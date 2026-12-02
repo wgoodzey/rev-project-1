@@ -50,14 +50,11 @@ public class MoonNameTests {
         existingMoonNames.add(existingMoonName.trim());
     }
 
-<<<<<<< Updated upstream
-=======
     @Given("a moon named {string} already exists for user {string}")
     public void a_moon_named_already_exists_for_user(String existingMoonName, String user) {
         existingMoonNames.add(existingMoonName.trim());
     }
 
->>>>>>> Stashed changes
     @When("the moon name uniqueness is checked for {string}")
     public void the_moon_name_uniqueness_is_checked_for(String moonName) {
         this.moonName = moonName;
@@ -65,8 +62,6 @@ public class MoonNameTests {
         this.actualValidationResult = moon.isMoonNameUnique(moonName, existingMoonNames);
     }
 
-<<<<<<< Updated upstream
-=======
     @When("user {string} checks moon name uniqueness for {string}")
     public void user_checks_moon_name_uniqueness_for(String user, String moonName) {
         this.moonName = moonName;
@@ -74,7 +69,6 @@ public class MoonNameTests {
         this.actualValidationResult = moon.isMoonNameUnique(moonName, existingMoonNames);
     }
 
->>>>>>> Stashed changes
     @Then("the moon name should be considered unique")
     public void the_moon_name_should_be_considered_unique() {
         Assertions.assertTrue(actualValidationResult, "Expected unique moon name: " + moonName);

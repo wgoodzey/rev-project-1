@@ -26,8 +26,6 @@ Feature: Moons should have valid names
       | Moon!                            |
       | Moon@123                         |
 
-<<<<<<< Updated upstream
-=======
   Scenario: Moon names should be unique globally across all users
     Given a moon named "Europa" already exists for user "user1"
     When user "user2" checks moon name uniqueness for "Europa"
@@ -42,7 +40,6 @@ Feature: Moons should have valid names
       | Luna     |
       | Titan    |
 
->>>>>>> Stashed changes
   Scenario: Moon names should be unique
     Given a moon named "Luna" already exists
     When the moon name uniqueness is checked for "Europa"

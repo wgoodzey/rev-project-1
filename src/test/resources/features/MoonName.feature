@@ -26,6 +26,23 @@ Feature: Moons should have valid names
       | Moon!                            |
       | Moon@123                         |
 
+<<<<<<< Updated upstream
+=======
+  Scenario: Moon names should be unique globally across all users
+    Given a moon named "Europa" already exists for user "user1"
+    When user "user2" checks moon name uniqueness for "Europa"
+    Then the moon name should be considered not unique
+
+  Scenario Outline: Reserved seed moon names should not be claimable by new users
+    When the moon name uniqueness is checked for "<moonName>"
+    Then the moon name should be considered not unique
+
+    Examples:
+      | moonName |
+      | Luna     |
+      | Titan    |
+
+>>>>>>> Stashed changes
   Scenario: Moon names should be unique
     Given a moon named "Luna" already exists
     When the moon name uniqueness is checked for "Europa"

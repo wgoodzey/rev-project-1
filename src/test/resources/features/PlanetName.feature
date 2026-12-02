@@ -26,10 +26,31 @@ Feature: Planets should have valid names
       | Planet!                          |
       | Planet@123                       |
 
+<<<<<<< Updated upstream
   Scenario: Planet names should be unique
     Given a planet named "Earth" already exists
     When the planet name uniqueness is checked for "Mars"
     Then the planet name should be considered unique
+=======
+  Scenario: Planet names should be unique globally across all users
+    Given a planet named "Kepler" already exists for user "user1"
+    When user "user2" checks planet name uniqueness for "Kepler"
+    Then the planet name should be considered not unique
+
+  Scenario Outline: Reserved seed planet names should not be claimable by new users
+    When the planet name uniqueness is checked for "<planetName>"
+    Then the planet name should be considered not unique
+
+    Examples:
+      | planetName |
+      | Earth      |
+      | Mars       |
+
+  Scenario: Planet names should be unique
+    Given a planet named "Earth" already exists
+    When the planet name uniqueness is checked for "Mars"
+    Then the planet name should be considered not unique
+>>>>>>> Stashed changes
 
   Scenario: Duplicate planet names should be invalid
     Given a planet named "Earth" already exists

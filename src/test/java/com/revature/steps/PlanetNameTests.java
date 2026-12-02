@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Assertions;
 import java.util.HashSet;
 import java.util.Set;
 
-import static com.revature.TestRunner.planet;
+import static com.revature.TestRunner.dashboard;
 
 public class PlanetNameTests {
     private String planetName;
@@ -23,16 +23,16 @@ public class PlanetNameTests {
 
     @Given("the user is on the Planetarium home page")
     public void the_user_is_on_the_planetarium_home_page() {
-        planet.goToPlanetariumHome();
+        dashboard.goToPlanetariumHome();
     }
 
     @When("the planet name is {string}")
     public void the_planet_name_is(String planetName) {
         this.planetName = planetName;
 
-        planet.addPlanet(planetName);
+        dashboard.addPlanet(planetName);
 
-        this.actualValidationResult = planet.isPlanetNameValid(planetName);
+        this.actualValidationResult = dashboard.isPlanetNameValid(planetName);
     }
 
     @Then("the planet name should be considered valid")
@@ -59,7 +59,7 @@ public class PlanetNameTests {
     public void the_planet_name_uniqueness_is_checked_for(String planetName) {
         this.planetName = planetName;
 
-        this.actualValidationResult = planet.isPlanetNameUnique(planetName, existingPlanetNames);
+        this.actualValidationResult = dashboard.isPlanetNameUnique(planetName, existingPlanetNames);
     }
 
     @When("user {string} checks planet name uniqueness for {string}")
@@ -67,7 +67,7 @@ public class PlanetNameTests {
         this.currentUser = user;
         this.planetName = planetName;
 
-        this.actualValidationResult = planet.isPlanetNameUnique(planetName, existingPlanetNames);
+        this.actualValidationResult = dashboard.isPlanetNameUnique(planetName, existingPlanetNames);
     }
 
     @Then("the planet name should be considered unique")
@@ -92,7 +92,7 @@ public class PlanetNameTests {
 
     @When("the planet ownership is checked")
     public void the_planet_ownership_is_checked() {
-        this.actualOwnershipResult = planet.isOwnedByUser(planetOwner, currentUser);
+        this.actualOwnershipResult = dashboard.isOwnedByUser(planetOwner, currentUser);
     }
 
     @Then("the planet should be owned by the user")

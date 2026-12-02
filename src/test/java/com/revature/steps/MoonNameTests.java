@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Assertions;
 import java.util.HashSet;
 import java.util.Set;
 
-import static com.revature.TestRunner.moon;
+import static com.revature.TestRunner.dashboard;
 
 public class MoonNameTests {
     private String moonName;
@@ -23,16 +23,16 @@ public class MoonNameTests {
 
     @Given("the user is on the Planetarium home page")
     public void the_user_is_on_the_planetarium_home_page() {
-        moon.goToPlanetariumHome();
+        dashboard.goToPlanetariumHome();
     }
 
     @When("the moon name is {string}")
     public void the_moon_name_is(String moonName) {
         this.moonName = moonName;
 
-        moon.addMoon(moonName);
+        dashboard.addMoon(moonName);
 
-        this.actualValidationResult = moon.isMoonNameValid(moonName);
+        this.actualValidationResult = dashboard.isMoonNameValid(moonName);
     }
 
     @Then("the moon name should be considered valid")
@@ -59,14 +59,14 @@ public class MoonNameTests {
     public void the_moon_name_uniqueness_is_checked_for(String moonName) {
         this.moonName = moonName;
 
-        this.actualValidationResult = moon.isMoonNameUnique(moonName, existingMoonNames);
+        this.actualValidationResult = dashboard.isMoonNameUnique(moonName, existingMoonNames);
     }
 
     @When("user {string} checks moon name uniqueness for {string}")
     public void user_checks_moon_name_uniqueness_for(String user, String moonName) {
         this.moonName = moonName;
 
-        this.actualValidationResult = moon.isMoonNameUnique(moonName, existingMoonNames);
+        this.actualValidationResult = dashboard.isMoonNameUnique(moonName, existingMoonNames);
     }
 
     @Then("the moon name should be considered unique")
@@ -91,7 +91,7 @@ public class MoonNameTests {
 
     @When("the moon ownership is checked")
     public void the_moon_ownership_is_checked() {
-        this.actualOwnershipResult = moon.isOwnedByPlanet(moonOrbitedPlanet, associatedPlanet);
+        this.actualOwnershipResult = dashboard.isOwnedByPlanet(moonOrbitedPlanet, associatedPlanet);
     }
 
     @Then("the moon should be owned by the associated planet")

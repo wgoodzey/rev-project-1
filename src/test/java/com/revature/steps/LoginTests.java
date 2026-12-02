@@ -16,15 +16,13 @@ public class LoginTests {
 
     @Given("user is on the login page")
     public void userIsOnTheLoginPage() {
-        driver.get("http://localhost:8080");
+        loginPage.openLoginPage();
     }
 
     @When("user logs in with {string} and {string}")
     public void userLogsInWithAnd(String username, String password) {
-        WebElement usernameField = driver.findElement(By.id("usernameInput"));
-        usernameField.sendKeys(username);
-        WebElement passwordField = driver.findElement(By.id("passwordInput"));
-        passwordField.sendKeys(password + Keys.ENTER);
+        loginPage.enterUsernameAndPasswordInputs(username, password);
+        loginPage.clickLoginButton();
     }
 
     @Then("user is taken to homepage")

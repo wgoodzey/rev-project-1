@@ -1,5 +1,6 @@
 package com.revature.steps;
 
+import com.revature.pom.LoginPOM;
 import com.revature.pom.Moon;
 import com.revature.pom.Planet;
 import io.cucumber.java.Before;
@@ -15,6 +16,7 @@ public class Setup {
         driver = new ChromeDriver();
         moon = new Moon(driver);
         planet = new Planet(driver);
+        loginPage = new LoginPOM(driver);
     }
 
     @Before

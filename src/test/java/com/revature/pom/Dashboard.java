@@ -37,6 +37,9 @@ public class Dashboard {
     @FindBy(css = "#inputContainer .submit-button")
     private WebElement submitButton;
 
+    @FindBy(css = "locationSelect")
+    public List<WebElement> locationSelectOptions;
+
     @FindBy(id = "moonNameInput")
     private WebElement moonNameInput;
 
@@ -98,17 +101,25 @@ public class Dashboard {
         return false;
     }
 
-    public void addMoon(String moonName) {
-        moonNameInput.clear();
-        moonNameInput.sendKeys(moonName);
-    }
+    public void addCelestialObject(String celestialObject, String name) {
+        Select select = new Select(locationSelect);
 
-    public void addMoon(String moonName, String orbitedPlanetId) {
-        moonNameInput.clear();
-        moonNameInput.sendKeys(moonName);
+        switch (celestialObject) {
+            case "moon":
+                select.selectByValue("moon");
 
-        orbitedPlanetInput.clear();
-        orbitedPlanetInput.sendKeys(orbitedPlanetId);
+                moonNameInput.clear();
+                moonNameInput.sendKeys(name);
+                break;
+            case "planet":
+                select.selectByValue("planet");
+
+                planetNameInput.clear();
+                planetNameInput.sendKeys(name);
+                break;
+            default:
+                break;
+        }
     }
 
     public boolean isMoonNameValid(String moonName) {
@@ -125,11 +136,6 @@ public class Dashboard {
         }
 
         return moonOrbitedPlanet.trim().equals(expectedPlanet.trim());
-    }
-
-    public void addPlanet(String planetName) {
-        planetNameInput.clear();
-        planetNameInput.sendKeys(planetName);
     }
 
     public boolean isPlanetNameValid(String planetName) {

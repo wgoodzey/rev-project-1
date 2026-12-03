@@ -1,6 +1,7 @@
 package com.revature.steps;
 
 import com.revature.pom.Dashboard;
+import com.revature.pom.LoginPOM;
 import io.cucumber.java.BeforeAll;
 import org.openqa.selenium.chrome.ChromeDriver;
 
@@ -11,5 +12,6 @@ public class Setup {
     public static void setup() {
         driver = new ChromeDriver();
         dashboard = new Dashboard(driver);
+        loginPage = new LoginPOM(driver);
     }
 }

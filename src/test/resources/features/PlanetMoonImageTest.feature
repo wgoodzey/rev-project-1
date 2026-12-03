@@ -15,6 +15,7 @@ Feature: Planet and Moon Images Tests
       | filename           | expected_outcome |
       | valid_photo.jpeg   | success          |
       | valid_icon.png     | success          |
+      | tiger.jpg          | success          |
       | animated.gif       | rejected         |
       | document.txt       | rejected         |
       | fake_image.jpeg    | rejected         |
@@ -28,6 +29,7 @@ Feature: Planet and Moon Images Tests
       | filename           | expected_outcome |
       | valid_photo.jpeg   | success          |
       | valid_icon.png     | success          |
+      | tiger.jpg          | success          |
       | animated.gif       | rejected         |
       | document.txt       | rejected         |
       | fake_image.jpeg    | rejected         |

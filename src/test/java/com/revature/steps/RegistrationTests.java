@@ -53,6 +53,7 @@ public class RegistrationTests {
         login.clickLoginButton();
     }
 
+    // TODO: Replace this with one of the LoginTests methods
     @And("user can log in with {string} and {string}")
     public void userCanLogInWith(String username, String password) {
         logIn(username, password);
@@ -64,6 +65,7 @@ public class RegistrationTests {
         alertAppearsWith("Invalid password");
     }
 
+    // TODO: Replace this with one of the LoginTests methods
     @And("user cannot log in with {string} and {string}")
     public void userCannotLogInWithAnd(String username, String password) {
         logIn(username, password);

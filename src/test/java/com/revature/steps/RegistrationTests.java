@@ -23,6 +23,7 @@ public class RegistrationTests {
         registrationPage.submit();
     }
 
+    // TODO: move helper function to utils package?
     private Alert switchToAlert() {
         Alert alert = null;
         try {
@@ -34,6 +35,7 @@ public class RegistrationTests {
         return alert;
     }
 
+    // TODO: move helper function to utils package?
     private void alertAppearsWith(String message) {
         Alert alert = switchToAlert();
         if (alert != null) {

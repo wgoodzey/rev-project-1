@@ -15,35 +15,32 @@ public class PlanetMoonImageTestsSteps {
     }
     @Given("planet is selected in the dropdown")
     public void planet_is_selected_in_the_dropdown() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+        // Select planet in dropdown
+        dashboard.selectType("planet");
     }
     @Given("moon is selected in the dropdown")
     public void moon_is_selected_in_the_dropdown() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+        // Select moon in dropdown
+        dashboard.selectType("moon");
     }
 
 
     @When("a unique planet name and image file {string} is added")
-    public void a_unique_planet_name_and_image_file_is_added(String string) {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+    public void a_unique_planet_name_and_image_file_is_added(String imageRelativePath) {
+        // Add planet name and image file
+        dashboard.createPlanet("unique1", imageRelativePath);
     }
     @When("a unique moon name and valid orbited planet id and image file {string} is added")
-    public void a_unique_moon_name_and_valid_orbited_planet_id_and_image_file_is_added(String string) {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+    public void a_unique_moon_name_and_valid_orbited_planet_id_and_image_file_is_added(String imageRelativePath) {
+        dashboard.createMoon("unique1", "1", imageRelativePath);
     }
     @When("a unique planet name is provided")
     public void a_unique_planet_name_is_provided() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+        dashboard.createPlanet("unique1");
     }
     @When("a unique moon name and valid orbited planet id is provided")
     public void a_unique_moon_name_and_valid_orbited_planet_id_is_provided() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+        dashboard.createMoon("unique1", "1");
     }
 
 

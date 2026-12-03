@@ -22,4 +22,5 @@ public class TestRunner {
     public static WebDriverWait wait = null;
     public static Dashboard dashboard = null;
     public static LoginPOM loginPage = null;
+    public static int screenshotCount;
 }

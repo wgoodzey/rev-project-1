@@ -13,4 +13,5 @@ try {
   Wait-Process -Id $app.Id
 } finally {
   Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
+  Set-Location (Join-Path $PSScriptRoot "")
 }

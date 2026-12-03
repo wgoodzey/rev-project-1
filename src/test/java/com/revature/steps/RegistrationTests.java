@@ -1,0 +1,99 @@
+package com.revature.steps;
+
+import io.cucumber.java.PendingException;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.junit.jupiter.api.Assertions;
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.NoAlertPresentException;
+
+import static com.revature.TestRunner.*;
+
+public class RegistrationTests {
+    @Given("user is on the registration page")
+    public void userIsOnTheRegistrationPage() {
+        registrationPage.navigateTo();
+    }
+
+    @When("user submits {string} and {string}")
+    public void userSubmits(String username, String password) {
+        registrationPage.enterAccountInfo(username, password);
+        registrationPage.submit();
+    }
+
+    // TODO: move helper function to utils package?
+    private Alert switchToAlert() {
+        Alert alert = null;
+        try {
+            alert = driver.switchTo().alert();
+        } catch (NoAlertPresentException e) {
+            Assertions.fail();
+            System.out.println("Functions continue after assertions");
+        }
+        return alert;
+    }
+
+    // TODO: move helper function to utils package?
+    private void alertAppearsWith(String message) {
+        Alert alert = switchToAlert();
+        if (alert != null) {
+            Assertions.assertEquals(message, alert.getText());
+            alert.accept();
+        }
+    }
+
+    @Then("account created alert appears")
+    public void accountCreatedAlertAppears() {
+        alertAppearsWith("Account created successfully");
+    }
+
+    private void logIn(String username, String password) {
+        loginPage.openLoginPage();
+        loginPage.enterUsernameAndPasswordInputs(username, password);
+        loginPage.clickLoginButton();
+    }
+
+    // TODO: Replace this with one of the LoginTests methods
+    @And("user can log in with {string} and {string}")
+    public void userCanLogInWith(String username, String password) {
+        logIn(username, password);
+        Assertions.assertEquals("Home", driver.getTitle());
+    }
+
+    @Then("invalid password alert appears")
+    public void invalidPasswordAlertAppears() {
+        alertAppearsWith("Invalid password");
+    }
+
+    // TODO: Replace this with one of the LoginTests methods
+    @And("user cannot log in with {string} and {string}")
+    public void userCannotLogInWithAnd(String username, String password) {
+        logIn(username, password);
+        alertAppears();
+    }
+
+    @Then("invalid username alert appears")
+    public void invalidUsernameAlertAppears() {
+        alertAppearsWith("Invalid username");
+    }
+
+    @Then("alert appears")
+    public void alertAppears() {
+        Alert alert = switchToAlert();
+        if (alert != null) {
+            alert.accept();
+        }
+    }
+
+    @When("user clicks login link")
+    public void userClicksLoginLink() {
+        registrationPage.clickLoginLink();
+    }
+
+    @Then("user is taken to login page")
+    public void userIsTakenToLoginPage() {
+        Assertions.assertEquals("Planetarium Login", driver.getTitle());
+    }
+}

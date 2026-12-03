@@ -9,6 +9,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.io.File;
 import java.time.Duration;
 import java.util.List;
 
@@ -38,8 +39,14 @@ public class Dashboard {
     @FindBy(id = "moonNameInput")
     private WebElement moonName;
 
+    @FindBy(id = "planetNameInput")
+    private WebElement planetName;
+
     @FindBy(id = "orbitedPlanetInput")
     private WebElement orbitedPlanet;
+
+    @FindBy(css = "#inputContainer input[type='file']")
+    private WebElement imageInput;
 
     @FindBy(css = "#inputContainer .submit-button")
     private WebElement submitButton;
@@ -97,6 +104,10 @@ public class Dashboard {
     }
 
     public void createMoon(String moonName, String orbitPlanetId){
+        createMoon(moonName, orbitPlanetId, null);
+    }
+
+    public void createMoon(String moonName, String orbitPlanetId, String relativePath){
         selectType("moon");
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
@@ -104,9 +115,37 @@ public class Dashboard {
 
         this.moonName.sendKeys(moonName);
         orbitedPlanet.sendKeys(orbitPlanetId);
+
+        if (relativePath != null && !relativePath.isBlank()) {
+            String absolutePath = new File(relativePath).getAbsolutePath();
+            imageInput.sendKeys(absolutePath);
+        }
+
         submitButton.click();
 
         waitForCelestialDisplayed("moon", moonName);
+    }
+
+    public void createPlanet(String planetName){
+        createPlanet(planetName, null);
+    }
+
+    public void createPlanet(String planetName, String relativePath){
+        selectType("planet");
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        wait.until(ExpectedConditions.visibilityOf(this.planetName));
+
+        this.planetName.sendKeys(planetName);
+
+        if (relativePath != null && !relativePath.isBlank()) {
+            String absolutePath = new File(relativePath).getAbsolutePath();
+            imageInput.sendKeys(absolutePath);
+        }
+
+        submitButton.click();
+
+        waitForCelestialDisplayed("planet", planetName);
     }
 
     public void waitForCelestialDisplayed(String type, String name) {

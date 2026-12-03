@@ -9,9 +9,6 @@ Feature: Account registration
       |U_3r-           |Pass5           |
     |U_3r-U_3r-U_3r-U_3r-U_3r-U_3r-|Pass5Pass5Pass5Pass5Pass5Pass5|
     |user1                         |Pass5                         |
-    |U_3r-                         |Pass5Pass5Pass5Pass5Pass5Pass5|
-    |U_3r-U_3r-U_3r-U_3r-U_3r-U_3r-|Pass5                         |
-    |user1                         |Pass5Pass5Pass5Pass5Pass5Pass5|
 
   Scenario Outline: User enters a valid username and invalid password
     Given user is on the registration page

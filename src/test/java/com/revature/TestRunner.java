@@ -22,6 +22,6 @@ public class TestRunner {
     public static WebDriver driver;
     public static WebDriverWait wait;
     public static Dashboard dashboard;
-    public static LoginPOM login;
+    public static LoginPOM loginPage;
     public static Registration registrationPage;
 }

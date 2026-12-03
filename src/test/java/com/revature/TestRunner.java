@@ -2,7 +2,10 @@ package com.revature;
 
 import com.revature.pom.Dashboard;
 import com.revature.pom.LoginPOM;
-import org.junit.platform.suite.api.*;
+import org.junit.platform.suite.api.ConfigurationParameter;
+import org.junit.platform.suite.api.IncludeEngines;
+import org.junit.platform.suite.api.SelectPackages;
+import org.junit.platform.suite.api.Suite;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -18,5 +21,5 @@ public class TestRunner {
     public static WebDriver driver = null;
     public static WebDriverWait wait = null;
     public static Dashboard dashboard = null;
-    public static LoginPOM login = null;
+    public static LoginPOM loginPage = null;
 }

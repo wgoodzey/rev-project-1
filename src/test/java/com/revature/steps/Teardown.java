@@ -22,7 +22,7 @@ public class Teardown {
         }
     }
 
-    @AfterAll
+    @After
     public static void logout() {
         if (dashboard.isOnDashboard()) {
             dashboard.logout();

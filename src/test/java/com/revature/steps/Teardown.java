@@ -1,17 +1,9 @@
 package com.revature.steps;
 
-import io.cucumber.java.After;
 import io.cucumber.java.AfterAll;
-import io.cucumber.java.Scenario;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-
-import static com.revature.TestRunner.*;
+import static com.revature.TestRunner.dashboard;
+import static com.revature.TestRunner.driver;
 
 public class Teardown {
     @AfterAll
@@ -21,9 +13,9 @@ public class Teardown {
         }
     }
 
-    @After
-    public void createScreenshot(Scenario scenario) {
-        if (dashboard.isOnDashboard()){
+    @AfterAll
+    public static void logout() {
+        if (dashboard.isOnDashboard()) {
             dashboard.logout();
         }
     }

@@ -1,5 +1,6 @@
 package com.revature.pom;
 
+import com.revature.utils.Validation;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -9,13 +10,13 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
+import java.util.Collection;
 import java.util.List;
 
 public class Dashboard {
     private WebDriver driver;
 
-    private String pageURL = "http://localhost:8080/planetarium";
+    private final String URL = "http://localhost:8080/planetarium";
 
     @FindBy(id = "greeting")
     private WebElement greeting;
@@ -44,13 +45,26 @@ public class Dashboard {
     @FindBy(css = "#inputContainer .submit-button")
     private WebElement submitButton;
 
+    @FindBy(css = "locationSelect")
+    public List<WebElement> locationSelectOptions;
+
+    @FindBy(id = "moonNameInput")
+    private WebElement moonNameInput;
+
+    @FindBy(id = "planetNameInput")
+    private WebElement planetNameInput;
+
+    @FindBy(id = "orbitedPlanetInput")
+    private WebElement orbitedPlanetInput;
+
     public Dashboard(WebDriver driver) {
         this.driver = driver;
+
         PageFactory.initElements(driver, this);
     }
 
-    public void goToDashboard() {
-        driver.get(pageURL);
+    public void goToPlanetariumHome() {
+        driver.get(URL);
     }
 
     public boolean isOnDashboard() {
@@ -96,26 +110,56 @@ public class Dashboard {
         return false;
     }
 
-    public void createMoon(String moonName, String orbitPlanetId){
-        selectType("moon");
+    public void addCelestialObject(String celestialObject, String name) {
+        Select select = new Select(locationSelect);
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
-        wait.until(ExpectedConditions.visibilityOf(this.moonName));
+        switch (celestialObject) {
+            case "moon":
+                select.selectByValue("moon");
 
-        this.moonName.sendKeys(moonName);
-        orbitedPlanet.sendKeys(orbitPlanetId);
-        submitButton.click();
+                moonNameInput.clear();
+                moonNameInput.sendKeys(name);
+                break;
+            case "planet":
+                select.selectByValue("planet");
 
-        waitForCelestialDisplayed("moon", moonName);
+                planetNameInput.clear();
+                planetNameInput.sendKeys(name);
+                break;
+            default:
+                break;
+        }
     }
 
-    public void waitForCelestialDisplayed(String type, String name) {
-        new WebDriverWait(driver, Duration.ofSeconds(2))
-                .until(d -> isCelestialDisplayed(type, name));
+    public boolean isMoonNameValid(String moonName) {
+        return Validation.isValidName(moonName);
     }
 
-    public void waitForCelestialGone(String type, String name) {
-        new WebDriverWait(driver, Duration.ofSeconds(2))
-                .until(d -> !isCelestialDisplayed(type, name));
+    public boolean isMoonNameUnique(String moonName, Collection<String> existingNames) {
+        return Validation.isUniqueName(moonName, existingNames);
+    }
+
+    public boolean isOwnedByPlanet(String moonOrbitedPlanet, String expectedPlanet) {
+        if (moonOrbitedPlanet == null || expectedPlanet == null) {
+            return false;
+        }
+
+        return moonOrbitedPlanet.trim().equals(expectedPlanet.trim());
+    }
+
+    public boolean isPlanetNameValid(String planetName) {
+        return Validation.isValidName(planetName);
+    }
+
+    public boolean isPlanetNameUnique(String planetName, Collection<String> existingNames) {
+        return Validation.isUniqueName(planetName, existingNames);
+    }
+
+    public boolean isOwnedByUser(String planetOwner, String expectedUser) {
+        if (planetOwner == null || expectedUser == null) {
+            return false;
+        }
+
+        return planetOwner.trim().equals(expectedUser.trim());
     }
 }

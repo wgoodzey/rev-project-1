@@ -43,13 +43,12 @@ public class LoginTests {
 
     @When("user clicks registration link")
     public void userClicksRegistrationLink() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+        loginPage.clickCreateAnAccountLink();
     }
 
     @Then("user is taken to registration page")
     public void userIsTakenToRegistrationPage() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+        loginPage.waitForPageToChange();
+        Assertions.assertEquals("Account Creation", driver.getTitle());
     }
 }

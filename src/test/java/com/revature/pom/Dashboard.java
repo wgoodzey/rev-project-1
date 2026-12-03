@@ -10,6 +10,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.Collection;
 import java.util.List;
 
@@ -108,6 +109,11 @@ public class Dashboard {
         }
 
         return false;
+    }
+
+    public void waitForCelestialGone(String type, String name) {
+        new WebDriverWait(driver, Duration.ofSeconds(2))
+                .until(d -> !isCelestialDisplayed(type, name));
     }
 
     public void addCelestialObject(String celestialObject, String name) {

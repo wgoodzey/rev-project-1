@@ -27,6 +27,7 @@ public class LoginTests {
 
     @Then("user is taken to homepage")
     public void userIsTakenToHomepage() {
+        loginPage.waitForPageToChange();
         Assertions.assertEquals("Home", driver.getTitle());
     }
 

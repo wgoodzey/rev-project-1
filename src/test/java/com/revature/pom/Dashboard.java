@@ -5,8 +5,11 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 
 public class Dashboard {
@@ -31,6 +34,12 @@ public class Dashboard {
 
     @FindBy(id = "celestialTable")
     private WebElement celestialTable;
+
+    @FindBy(id = "moonNameInput")
+    private WebElement moonName;
+
+    @FindBy(id = "orbitedPlanetInput")
+    private WebElement orbitedPlanet;
 
     @FindBy(css = "#inputContainer .submit-button")
     private WebElement submitButton;
@@ -65,6 +74,7 @@ public class Dashboard {
         deleteInput.clear();
         deleteInput.sendKeys(name);
         deleteButton.click();
+        waitForCelestialGone(type, name);
     }
 
     public void submit() {
@@ -84,5 +94,28 @@ public class Dashboard {
         }
 
         return false;
+    }
+
+    public void createMoon(String moonName, String orbitPlanetId){
+        selectType("moon");
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        wait.until(ExpectedConditions.visibilityOf(this.moonName));
+
+        this.moonName.sendKeys(moonName);
+        orbitedPlanet.sendKeys(orbitPlanetId);
+        submitButton.click();
+
+        waitForCelestialDisplayed("moon", moonName);
+    }
+
+    public void waitForCelestialDisplayed(String type, String name) {
+        new WebDriverWait(driver, Duration.ofSeconds(2))
+                .until(d -> isCelestialDisplayed(type, name));
+    }
+
+    public void waitForCelestialGone(String type, String name) {
+        new WebDriverWait(driver, Duration.ofSeconds(2))
+                .until(d -> !isCelestialDisplayed(type, name));
     }
 }

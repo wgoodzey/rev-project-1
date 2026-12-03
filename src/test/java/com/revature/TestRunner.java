@@ -1,6 +1,7 @@
 package com.revature;
 
 import com.revature.pom.Dashboard;
+import com.revature.pom.LoginPOM;
 import com.revature.pom.Registration;
 import org.junit.platform.suite.api.ConfigurationParameter;
 import org.junit.platform.suite.api.IncludeEngines;
@@ -18,9 +19,9 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.revature.steps")
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty, html:reports/cucumber-report.html, junit:reports/cucumber-report.xml")
 public class TestRunner {
-    public static WebDriver driver = null;
+    public static WebDriver driver;
     public static WebDriverWait wait;
     public static Dashboard dashboard;
-    public static LoginPOM loginPOM;
+    public static LoginPOM login;
     public static Registration registrationPage;
 }

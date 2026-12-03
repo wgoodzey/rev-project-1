@@ -11,8 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-import static com.revature.TestRunner.driver;
-import static com.revature.TestRunner.screenshotCount;
+import static com.revature.TestRunner.*;
 
 public class Teardown {
     @AfterAll
@@ -24,22 +23,8 @@ public class Teardown {
 
     @After
     public void createScreenshot(Scenario scenario) {
-        if (scenario.isFailed()) {
-            if (driver instanceof TakesScreenshot screenshotDriver) {
-                try {
-                    byte[] screenshot = screenshotDriver.getScreenshotAs(OutputType.BYTES);
-
-                    Path directory = Paths.get("reports", "screenshots");
-                    Files.createDirectories(directory);
-
-                    String fileName = scenario.getName().replaceAll(" ", "_") + "_" + screenshotCount++ + ".png";
-
-                    Path screenshotPath = directory.resolve(fileName);
-                    Files.write(screenshotPath, screenshot);
-                } catch (IOException exception) {
-                    System.out.println("Could not save screenshot");
-                }
-            }
+        if (dashboard.isOnDashboard()){
+            dashboard.logout();
         }
     }
 }

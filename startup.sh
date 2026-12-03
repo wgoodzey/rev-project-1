@@ -8,5 +8,5 @@ java -jar Planetarium-1.0.jar \
   --environment test &
 
 sleep 5
-curl -X POST http://localhost:8080/reset
+curl -X POST http://localhost:8080/
 wait

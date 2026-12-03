@@ -9,7 +9,7 @@ $app = Start-Process java -NoNewWindow -PassThru -ArgumentList @(
 
 try {
   Start-Sleep -Seconds 5
-  curl.exe -X POST http://localhost:8080/reset
+  curl.exe -X POST http://localhost:8080/
   Wait-Process -Id $app.Id
 } finally {
   Stop-Process -Id $app.Id -ErrorAction SilentlyContinue

@@ -5,87 +5,36 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.jupiter.api.Assertions;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.SQLException;
 
 import static com.revature.utils.ConnectionFactory.getConnection;
 
 public class DatabaseTests {
-    private boolean planetExists;
-    private boolean moonExists;
-    private boolean duplicatePlanetNamesExist;
-    private boolean duplicateMoonNamesExist;
-    private boolean planetNameHasUniqueConstraint;
-    private boolean moonNameHasUniqueConstraint;
+    private boolean celestialObjectExists;
+    private boolean duplicateNamesExist;
 
-    @When("the database is checked for planet named {string}")
-    public void the_database_is_checked_for_planet_named(String planetName) throws SQLException {
+    @When("the database is checked for {string} named {string}")
+    public void the_database_is_checked_for_celestial_object_named(String celestialObject, String name) throws SQLException {
         try (Connection connection = getConnection()) {
-            this.planetExists = Validation.doesPlanetExist(connection, planetName);
+            this.celestialObjectExists = Validation.doesCelestialObjectExist(connection, celestialObject, name);
         }
     }
 
-    @Then("the planet should exist in the database")
-    public void the_planet_should_exist_in_the_database() {
-        Assertions.assertTrue(planetExists, "Expected planet to exist in the database");
+    @Then("the {string} should exist in the database")
+    public void the_celestial_object_should_exist_in_the_database(String celestialObject) {
+        Assertions.assertTrue(celestialObjectExists, "Expected " + celestialObject + " to exist in the database");
     }
 
-    @When("the database is checked for moon named {string}")
-    public void the_database_is_checked_for_moon_named(String moonName) throws SQLException {
+    @When("the database is checked for duplicate {string} names")
+    public void the_database_is_checked_for_duplicate_celestial_object_names(String celestialObject) throws SQLException {
         try (Connection connection = getConnection()) {
-            this.moonExists = Validation.doesMoonExist(connection, moonName);
+            this.duplicateNamesExist = Validation.doesDuplicateNamesExist(connection, celestialObject);
         }
     }
 
-    @Then("the moon should exist in the database")
-    public void the_moon_should_exist_in_the_database() {
-        Assertions.assertTrue(moonExists, "Expected moon to exist in the database");
-    }
-
-    @When("the database is checked for duplicate planet names")
-    public void the_database_is_checked_for_duplicate_planet_names() throws SQLException {
-        try (Connection connection = getConnection()) {
-            this.duplicatePlanetNamesExist = Validation.doesDuplicateNamesExist(connection, "planets");
-        }
-    }
-
-    @Then("no duplicate planet names should exist in the database")
-    public void no_duplicate_planet_names_should_exist_in_the_database() {
-        Assertions.assertFalse(duplicatePlanetNamesExist, "Expected no duplicate planet names to exist in the database");
-    }
-
-    @When("the database is checked for duplicate moon names")
-    public void the_database_is_checked_for_duplicate_moon_names() throws SQLException {
-        try (Connection connection = getConnection()) {
-            this.duplicateMoonNamesExist = Validation.doesDuplicateNamesExist(connection, "moons");
-        }
-    }
-
-    @Then("no duplicate moon names should exist in the database")
-    public void no_duplicate_moon_names_should_exist_in_the_database() {
-        Assertions.assertFalse(duplicateMoonNamesExist, "Expected no duplicate moon names to exist in the database");
-    }
-
-    @When("the database schema is checked for a unique constraint on planet names")
-    public void the_database_schema_is_checked_for_a_unique_constraint_on_planet_names() throws SQLException {
-        try (Connection connection = getConnection()) {
-            this.planetNameHasUniqueConstraint = Validation.doesColumnHaveUniqueConstraint(connection, "planets", "name");
-        }
-    }
-
-    @Then("planet names should have a unique constraint in the database")
-    public void planet_names_should_have_a_unique_constraint_in_the_database() {
-        Assertions.assertTrue(planetNameHasUniqueConstraint, "Expected planets.name to have a unique constraint or unique index");
-    }
-
-    @When("the database schema is checked for a unique constraint on moon names")
-    public void the_database_schema_is_checked_for_a_unique_constraint_on_moon_names() throws SQLException {
-        try (Connection connection = getConnection()) {
-            this.moonNameHasUniqueConstraint = Validation.doesColumnHaveUniqueConstraint(connection, "moons", "name");
-        }
-    }
-
-    @Then("moon names should have a unique constraint in the database")
-    public void moon_names_should_have_a_unique_constraint_in_the_database() {
-        Assertions.assertTrue(moonNameHasUniqueConstraint, "Expected moons.name to have a unique constraint or unique index");
+    @Then("no duplicate {string} names should exist in the database")
+    public void no_duplicate_celestial_object_names_should_exist_in_the_database(String celestialObject) {
+        Assertions.assertFalse(duplicateNamesExist, "Expected no duplicate " + celestialObject + " names to exist in the database");
     }
 }

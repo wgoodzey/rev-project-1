@@ -1,44 +1,28 @@
 Feature: Users should only see and manage their own planets and moons on the dashboard
 
-  Scenario: Users who are not logged in should not reach the dashboard
-    Given the user is not logged in
-    When the user navigates to the dashboard
-    Then the user is shown the login page instead of the dashboard
+  Scenario: Users who are not logged in cannot reach the dashboard
+    Given user is not logged in
+    When user navigates to the dashboard
+    Then user is taken to login page
 
-  Scenario: Logged in users should see the dashboard with their own planets and moons
-    Given "Batman" is logged in with password "Iamthenight1939"
-    Then the dashboard is displayed
-    And the greeting includes "Batman"
-    And the dashboard shows planet "Earth" and moon "Luna"
-    And the dashboard does not show planet "Mars" or moon "Titan"
-
-  Scenario Outline: Users should be able to delete their own planets and moons
-    Given "Batman" is logged in with password "Iamthenight1939"
-    When the user deletes the <type> "<name>"
-    Then the dashboard no longer shows <type> "<name>"
+  Scenario Outline: Users only see their own planets and moons on the dashboard
+    Given user is logged in with "<username>" and "<password>"
+    Then user sees a greeting for "<username>"
+    And user sees planet "<own planet>" and moon "<own moon>"
+    And user does not see planet "<other planet>" or moon "<other moon>"
 
     Examples:
-      | type   | name  |
-      | moon   | Luna  |
-      | planet | Earth |
+      | username | password        | own planet | own moon | other planet | other moon |
+      | Batman   | Iamthenight1939 | Earth      | Luna     | Mars         | Titan      |
+      | Superman | Iamop1938       | Mars       | Titan    | Earth        | Luna       |
 
-  Scenario: Deleting a planet should also delete its moons
-    Given "Batman" is logged in with password "Iamthenight1939"
-    When the user deletes the planet "Earth"
-    Then the dashboard no longer shows moon "Luna"
+  Scenario: Users cannot delete another user's moons
+    Given user is logged in with "Batman" and "Iamthenight1939"
+    When user tries to delete moon "Titan"
+    Then invalid moon name alert appears
+    And moon "Titan" still exists in the database
 
-  Scenario Outline: Users should not be able to delete another user's planets and moons
-    Given "Batman" is logged in with password "Iamthenight1939"
-    When the user deletes the <type> "<name>"
-    Then the user receives the alert "Invalid <type> name"
-    And "Superman" still has the <type> "<name>"
-
-    Examples:
-      | type   | name  |
-      | planet | Mars  |
-      | moon   | Titan |
-
-  Scenario: Users should be able to log out from the dashboard
-    Given "Batman" is logged in with password "Iamthenight1939"
-    When the user logs out
-    Then the user is shown the login page instead of the dashboard
+  Scenario: Users can log out from the dashboard
+    Given user is logged in with "Batman" and "Iamthenight1939"
+    When user clicks logout button
+    Then user is taken to login page

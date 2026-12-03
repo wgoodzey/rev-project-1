@@ -47,33 +47,49 @@ public class RegistrationTests {
         alertAppearsWith("Account created successfully");
     }
 
+    private void logIn(String username, String password) {
+        login.openLoginPage();
+        login.enterUsernameAndPasswordInputs(username, password);
+        login.clickLoginButton();
+    }
+
     @And("user can log in with {string} and {string}")
-    public void userCanLogInWithAnd(String arg0, String arg1) {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+    public void userCanLogInWith(String username, String password) {
+        logIn(username, password);
+        Assertions.assertEquals("Home", driver.getTitle());
     }
 
     @Then("invalid password alert appears")
     public void invalidPasswordAlertAppears() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+        alertAppearsWith("Invalid password");
     }
 
     @And("user cannot log in with {string} and {string}")
-    public void userCannotLogInWithAnd(String arg0, String arg1) {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+    public void userCannotLogInWithAnd(String username, String password) {
+        logIn(username, password);
+        alertAppears();
     }
 
     @Then("invalid username alert appears")
     public void invalidUsernameAlertAppears() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+        alertAppearsWith("Invalid username");
     }
 
     @Then("alert appears")
     public void alertAppears() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+        Alert alert = switchToAlert();
+        if (alert != null) {
+            alert.accept();
+        }
+    }
+
+    @When("user clicks login link")
+    public void userClicksLoginLink() {
+        registrationPage.clickLoginLink();
+    }
+
+    @Then("user is taken to login page")
+    public void userIsTakenToLoginPage() {
+        Assertions.assertEquals("Planetarium Login", driver.getTitle());
     }
 }

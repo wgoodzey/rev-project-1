@@ -71,3 +71,8 @@ Feature: Account registration
     |Superman         |Pass5Pass5Pass5Pass5Pass5Pass5|
     |Batman           |Pass5Pass5Pass5Pass5Pass5Pass5|
     |Superman         |Pass5                         |
+
+  Scenario: User clicks link to login page
+    Given user is on the registration page
+    When user clicks login link
+    Then user is taken to login page

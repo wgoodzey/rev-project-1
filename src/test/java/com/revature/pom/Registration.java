@@ -21,6 +21,8 @@ public class Registration {
     @FindBy(css = "input[value='Create']")
     private WebElement createButton;
 
+    @FindBy(tagName = "a")
+    private WebElement loginLink;
 
     public Registration(WebDriver driver){
         this.driver = driver;
@@ -38,5 +40,9 @@ public class Registration {
 
     public void submit(){
         createButton.click();
+    }
+
+    public void clickLoginLink(){
+        loginLink.click();
     }
 }

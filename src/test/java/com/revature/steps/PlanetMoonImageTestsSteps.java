@@ -29,13 +29,14 @@ public class PlanetMoonImageTestsSteps {
 
 
     @When("a unique planet name and image file {string} is added")
-    public void a_unique_planet_name_and_image_file_is_added(String imageRelativePath) {
-        // Add planet name and image file
-        dashboard.createPlanet("unique1", imageRelativePath);
+    public void a_unique_planet_name_and_image_file_is_added(String filename) {
+        String relativePath = "src/test/resources/images/" + filename;
+        dashboard.createPlanet("unique1", relativePath);
     }
     @When("a unique moon name and valid orbited planet id and image file {string} is added")
-    public void a_unique_moon_name_and_valid_orbited_planet_id_and_image_file_is_added(String imageRelativePath) {
-        dashboard.createMoon("unique1", "1", imageRelativePath);
+    public void a_unique_moon_name_and_valid_orbited_planet_id_and_image_file_is_added(String filename) {
+        String relativePath = "src/test/resources/images/" + filename;
+        dashboard.createMoon("unique1", "1", relativePath);
     }
     @When("a unique planet name is provided")
     public void a_unique_planet_name_is_provided() {

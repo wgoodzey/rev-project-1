@@ -8,6 +8,10 @@ import io.cucumber.java.en.When;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.NoAlertPresentException;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 import static com.revature.TestRunner.*;
 
@@ -26,11 +30,12 @@ public class RegistrationTests {
     // TODO: move helper function to utils package?
     private Alert switchToAlert() {
         Alert alert = null;
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(1));
+        wait.until(ExpectedConditions.alertIsPresent());
         try {
             alert = driver.switchTo().alert();
         } catch (NoAlertPresentException e) {
             Assertions.fail();
-            System.out.println("Functions continue after assertions");
         }
         return alert;
     }

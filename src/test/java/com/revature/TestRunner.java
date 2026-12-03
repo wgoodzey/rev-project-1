@@ -24,4 +24,5 @@ public class TestRunner {
     public static Dashboard dashboard;
     public static LoginPOM loginPage;
     public static Registration registrationPage;
+    public static int screenshotCount;
 }

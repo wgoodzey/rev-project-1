@@ -76,7 +76,9 @@ public class RegistrationTests {
 
     @Then("invalid password alert appears")
     public void invalidPasswordAlertAppears() {
-        alertAppearsWith("Invalid password");
+        if (!alertAppearsWith("Invalid password")) {
+            Assertions.fail("Invalid password alert did not appear.");
+        }
     }
 
     // TODO: Replace this with one of the LoginTests methods
@@ -88,7 +90,9 @@ public class RegistrationTests {
 
     @Then("invalid username alert appears")
     public void invalidUsernameAlertAppears() {
-        alertAppearsWith("Invalid username");
+        if (!alertAppearsWith("Invalid username")) {
+            Assertions.fail("Invalid username alert did not appear.");
+        }
     }
 
     @Then("alert appears")

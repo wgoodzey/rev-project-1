@@ -4,11 +4,21 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class LoginPOM {
     private WebDriver driver;
 
     private final String URL = "http://localhost:8080/";
+
+    public String getTitle() {
+        return TITLE;
+    }
+
+    private final String TITLE = "Planetarium Login";
 
     @FindBy(id = "usernameInput")
     private WebElement usernameInput;
@@ -40,6 +50,13 @@ public class LoginPOM {
 
     public void clickLoginButton(){
         loginButton.click();
+    }
+
+    public void waitForPageToChange() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        wait.until(ExpectedConditions.not(
+                ExpectedConditions.titleIs(getTitle())
+        ));
     }
 
 }

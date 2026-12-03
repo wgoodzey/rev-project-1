@@ -20,4 +20,5 @@ public class TestRunner {
     public static WebDriver driver = null;
     public static WebDriverWait wait = null;
     public static Dashboard dashboard = null;
+    public static LoginPOM loginPOM = null;
 }

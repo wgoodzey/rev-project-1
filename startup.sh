@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd "$(dirname "$0")/Project 1"
+cd "$(dirname "$0")"
 trap 'kill $(jobs -p) 2>/dev/null' EXIT
 
 java -jar Planetarium-1.0.jar \

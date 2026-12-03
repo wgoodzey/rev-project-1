@@ -1,4 +1,5 @@
-Set-Location (Join-Path $PSScriptRoot "Project 1")
+# Push/Pop so the caller's shell ends up back where it started
+Push-Location $PSScriptRoot
 
 $app = Start-Process java -NoNewWindow -PassThru -ArgumentList @(
   "-jar", "Planetarium-1.0.jar",
@@ -13,5 +14,5 @@ try {
   Wait-Process -Id $app.Id
 } finally {
   Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
-  Set-Location (Join-Path $PSScriptRoot "")
+  Pop-Location
 }

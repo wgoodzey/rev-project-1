@@ -61,13 +61,13 @@ public class RegistrationTests {
         loginPage.openLoginPage();
         loginPage.enterUsernameAndPasswordInputs(username, password);
         loginPage.clickLoginButton();
-        loginPage.waitForPageToChange();
     }
 
     // TODO: Replace this with one of the LoginTests methods
     @And("user can log in with {string} and {string}")
     public void userCanLogInWith(String username, String password) {
         logIn(username, password);
+        loginPage.waitForPageToChange();
         Assertions.assertEquals("Home", driver.getTitle());
     }
 

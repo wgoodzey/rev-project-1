@@ -7,9 +7,8 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 
-class Registration {
+public class Registration {
     private WebDriver driver;
-    private WebDriverWait wait; // Might be useless will delete if so
 
     private String pageURL = "http://localhost:8080/register";
 
@@ -23,10 +22,13 @@ class Registration {
     private WebElement createButton;
 
 
-    public Registration(WebDriver driver, WebDriverWait wait){
+    public Registration(WebDriver driver){
         this.driver = driver;
-        this.wait = wait;
         PageFactory.initElements(driver, this);
+    }
+
+    public void navigateTo() {
+        driver.get(pageURL);
     }
 
     public void enterAccountInfo(String username, String password) {

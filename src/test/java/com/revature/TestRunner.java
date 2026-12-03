@@ -1,6 +1,7 @@
 package com.revature;
 
 import com.revature.pom.Dashboard;
+import com.revature.pom.Registration;
 import org.junit.platform.suite.api.ConfigurationParameter;
 import org.junit.platform.suite.api.IncludeEngines;
 import org.junit.platform.suite.api.SelectPackages;
@@ -21,4 +22,5 @@ public class TestRunner {
     public static WebDriverWait wait;
     public static Dashboard dashboard;
     public static LoginPOM loginPOM;
+    public static Registration registrationPage;
 }

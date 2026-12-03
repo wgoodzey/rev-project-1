@@ -71,4 +71,3 @@ Feature: Account registration
     |Superman         |Pass5Pass5Pass5Pass5Pass5Pass5|
     |Batman           |Pass5Pass5Pass5Pass5Pass5Pass5|
     |Superman         |Pass5                         |
-    

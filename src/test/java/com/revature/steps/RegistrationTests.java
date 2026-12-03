@@ -50,9 +50,9 @@ public class RegistrationTests {
     }
 
     private void logIn(String username, String password) {
-        login.openLoginPage();
-        login.enterUsernameAndPasswordInputs(username, password);
-        login.clickLoginButton();
+        loginPage.openLoginPage();
+        loginPage.enterUsernameAndPasswordInputs(username, password);
+        loginPage.clickLoginButton();
     }
 
     // TODO: Replace this with one of the LoginTests methods

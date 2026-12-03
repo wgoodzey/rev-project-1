@@ -20,6 +20,8 @@ public class RegistrationTests {
     @Given("user is on the registration page")
     public void userIsOnTheRegistrationPage() {
         registrationPage.navigateTo();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        wait.until(ExpectedConditions.titleContains("Account Creation")); // TODO: replace this literal with a constant
     }
 
     @When("user submits {string} and {string}")
@@ -59,6 +61,7 @@ public class RegistrationTests {
         loginPage.openLoginPage();
         loginPage.enterUsernameAndPasswordInputs(username, password);
         loginPage.clickLoginButton();
+        loginPage.waitForPageToChange();
     }
 
     // TODO: Replace this with one of the LoginTests methods

@@ -2,7 +2,9 @@ package com.revature.steps;
 
 import com.revature.pom.Dashboard;
 import com.revature.pom.LoginPOM;
+import io.cucumber.java.Before;
 import io.cucumber.java.BeforeAll;
+import io.cucumber.java.Scenario;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 import static com.revature.TestRunner.*;

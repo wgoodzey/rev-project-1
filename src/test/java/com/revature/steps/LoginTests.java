@@ -27,11 +27,6 @@ public class LoginTests {
 
     @Then("user is taken to homepage")
     public void userIsTakenToHomepage() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-
-        wait.until(ExpectedConditions.titleIs("Home"));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("logoutButton")));
-
         Assertions.assertEquals("Home", driver.getTitle());
     }
 

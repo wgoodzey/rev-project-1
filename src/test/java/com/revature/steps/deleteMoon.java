@@ -15,9 +15,9 @@ import static com.revature.TestRunner.*;
 public class deleteMoon {
     @Given("there is a moon that wants to needs to be deleted")
     public void thereIsAMoonThatWantsToNeedsToBeDeleted() {
-        login.openLoginPage();
-        login.enterUsernameAndPasswordInputs("Batman", "Iamthenight1939");
-        login.clickLoginButton();
+        loginPage.openLoginPage();
+        loginPage.enterUsernameAndPasswordInputs("Batman", "Iamthenight1939");
+        loginPage.clickLoginButton();
 
         new WebDriverWait(driver, Duration.ofSeconds(2))
                 .until(ExpectedConditions.titleIs("Home"));

@@ -6,7 +6,9 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.Collection;
 import java.util.List;
@@ -33,6 +35,12 @@ public class Dashboard {
 
     @FindBy(id = "celestialTable")
     private WebElement celestialTable;
+
+    @FindBy(id = "moonNameInput")
+    private WebElement moonName;
+
+    @FindBy(id = "orbitedPlanetInput")
+    private WebElement orbitedPlanet;
 
     @FindBy(css = "#inputContainer .submit-button")
     private WebElement submitButton;
@@ -80,6 +88,7 @@ public class Dashboard {
         deleteInput.clear();
         deleteInput.sendKeys(name);
         deleteButton.click();
+        waitForCelestialGone(type, name);
     }
 
     public void submit() {

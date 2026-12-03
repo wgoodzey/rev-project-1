@@ -36,14 +36,10 @@ public class NamingTests {
             case "moon":
                 this.moonName = name;
 
-                dashboard.createMoon(celestialObjectName, moonName);
-
                 this.actualValidationResult = dashboard.isMoonNameValid(moonName);
                 break;
             case "planet":
                 this.planetName = name;
-
-                dashboard.createPlanet(celestialObjectName, planetName);
 
                 this.actualValidationResult = dashboard.isPlanetNameValid(planetName);
                 break;

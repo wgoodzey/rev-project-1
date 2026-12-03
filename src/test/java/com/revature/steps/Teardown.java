@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 import static com.revature.TestRunner.*;
+import static com.revature.TestRunner.driver;
 
 public class Teardown {
     @AfterAll
@@ -27,6 +28,7 @@ public class Teardown {
             dashboard.logout();
         }
     }
+
     @After
     public void createScreenshot(Scenario scenario){
         if (scenario.isFailed()) {

@@ -10,15 +10,14 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 public class LoginPOM {
-    private WebDriver driver;
-
     private final String URL = "http://localhost:8080/";
+    private final String TITLE = "Planetarium Login";
+
+    private WebDriver driver;
 
     public String getTitle() {
         return TITLE;
     }
-
-    private final String TITLE = "Planetarium Login";
 
     @FindBy(id = "usernameInput")
     private WebElement usernameInput;

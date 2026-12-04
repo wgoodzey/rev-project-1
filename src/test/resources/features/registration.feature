@@ -1,5 +1,5 @@
-Feature: Account registration
-  Scenario Outline: User enters a valid username and password
+Feature: Account registration page
+  Scenario Outline: User registers with a valid username and password
     Given user is on the registration page
     When user submits "<valid username>" and "<valid password>"
     Then account created alert appears
@@ -10,7 +10,7 @@ Feature: Account registration
     |U_3r-U_3r-U_3r-U_3r-U_3r-U_3r-|Pass5Pass5Pass5Pass5Pass5Pass5|
     |user1                         |Pass5                         |
 
-  Scenario Outline: User enters a valid username and invalid password
+  Scenario Outline: User registers with a valid username and invalid password
     Given user is on the registration page
     When user submits "<valid username>" and "<invalid password>"
     Then invalid password alert appears
@@ -25,7 +25,7 @@ Feature: Account registration
     |user1                         |5Pass5Pass5Pass5Pass5Pass5     |
     |U_3r-                         |Uddrd                          |
 
-  Scenario Outline: User enters an invalid username and valid password
+  Scenario Outline: User registers with an invalid username and valid password
     Given user is on the registration page
     When user submits "<invalid username>" and "<valid password>"
     Then invalid username alert appears
@@ -41,7 +41,7 @@ Feature: Account registration
     |U_3r/                          |Pass5Pass5Pass5Pass5Pass5Pass5|
     |4_3rdgfds                      |Pass5                         |
 
-  Scenario Outline: User enters an invalid username and invalid password
+  Scenario Outline: User registers with an invalid username and invalid password
     Given user is on the registration page
     When user submits "<invalid username>" and "<invalid password>"
     Then alert appears

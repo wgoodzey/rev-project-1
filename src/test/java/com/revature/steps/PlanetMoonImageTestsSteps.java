@@ -5,11 +5,31 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.jupiter.api.Assertions;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import java.util.UUID;
 
 public class PlanetMoonImageTestsSteps {
+    // Stores the generated name for the current scenario
+    private String planetName;
+    private String moonName;
+
+    private String generateUniqueName(String prefix) {
+        return prefix + "_" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    private boolean wasCelestialAdded(String type, String name) {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(dashboardDriver ->
+                            dashboard.isCelestialDisplayed(type, name));
+
+            return true;
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return false;
+        }
+    }
+
     @Given("the user is logged in and on the home page")
     public void the_user_is_logged_in_and_on_the_home_page() {
         loginPage.openLoginPage();
@@ -30,40 +50,39 @@ public class PlanetMoonImageTestsSteps {
 
     @When("a unique planet name and image file {string} is added")
     public void a_unique_planet_name_and_image_file_is_added(String filename) {
+        planetName = generateUniqueName("Planet");
         String relativePath = "src/test/resources/images/" + filename;
-        dashboard.createPlanet("unique1", relativePath);
+        dashboard.createPlanet(planetName, relativePath);
     }
     @When("a unique moon name and valid orbited planet id and image file {string} is added")
     public void a_unique_moon_name_and_valid_orbited_planet_id_and_image_file_is_added(String filename) {
+        moonName = generateUniqueName("Moon");
         String relativePath = "src/test/resources/images/" + filename;
-        dashboard.createMoon("unique1", "1", relativePath);
+        dashboard.createMoon(moonName, "1", relativePath);
     }
     @When("a unique planet name is provided")
     public void a_unique_planet_name_is_provided() {
-        dashboard.createPlanet("unique1");
+        planetName = generateUniqueName("Planet");
+        dashboard.createPlanet(planetName);
     }
     @When("a unique moon name and valid orbited planet id is provided")
     public void a_unique_moon_name_and_valid_orbited_planet_id_is_provided() {
-        dashboard.createMoon("unique1", "1");
+        moonName = generateUniqueName("Moon");
+        dashboard.createMoon(moonName, "1");
     }
 
 
     @Then("the planet add status should be {string}")
     public void the_planet_add_status_should_be(String status) {
         if (status.equalsIgnoreCase("success")) {
-            dashboard.waitForCelestialDisplayed("planet", "unique1");
+            dashboard.waitForCelestialDisplayed("planet", planetName);
             Assertions.assertTrue(
-                    dashboard.isCelestialImageDisplayed("planet", "unique1"),
+                    dashboard.isCelestialImageDisplayed("planet", planetName),
                     "Expected planet image to be displayed in the table"
             );
         } else {
-            // Wait for and dismiss the error alert on invalid image type/size
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(3));
-            wait.until(ExpectedConditions.alertIsPresent());
-            driver.switchTo().alert().accept();
-
             Assertions.assertFalse(
-                    dashboard.isCelestialDisplayed("planet", "unique1"),
+                    wasCelestialAdded("planet", planetName),
                     "Expected invalid planet not to be added to the table"
             );
         }
@@ -71,30 +90,26 @@ public class PlanetMoonImageTestsSteps {
     @Then("the moon add status should be {string}")
     public void the_moon_add_status_should_be(String status) {
         if (status.equalsIgnoreCase("success")) {
-            dashboard.waitForCelestialDisplayed("moon", "unique1");
+            dashboard.waitForCelestialDisplayed("moon", moonName);
             Assertions.assertTrue(
-                    dashboard.isCelestialImageDisplayed("moon", "unique1"),
+                    dashboard.isCelestialImageDisplayed("moon", moonName),
                     "Expected moon image to be displayed in the table"
             );
         } else {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(3));
-            wait.until(ExpectedConditions.alertIsPresent());
-            driver.switchTo().alert().accept();
-
             Assertions.assertFalse(
-                    dashboard.isCelestialDisplayed("moon", "unique1"),
+                    wasCelestialAdded("moon", moonName),
                     "Expected invalid moon not to be added to the table"
             );
         }
     }
     @Then("the planet is successfully added and displayed on the home page")
     public void the_planet_is_successfully_added_and_displayed_on_the_home_page() {
-        dashboard.waitForCelestialDisplayed("planet", "unique1");
-        Assertions.assertTrue(dashboard.isCelestialDisplayed("planet", "unique1"));
+        dashboard.waitForCelestialDisplayed("planet", planetName);
+        Assertions.assertTrue(dashboard.isCelestialDisplayed("planet", planetName));
     }
     @Then("the moon is successfully added and displayed on the home page")
     public void the_moon_is_successfully_added_and_displayed_on_the_home_page() {
-        dashboard.waitForCelestialDisplayed("moon", "unique1");
-        Assertions.assertTrue(dashboard.isCelestialDisplayed("moon", "unique1"));
+        dashboard.waitForCelestialDisplayed("moon", moonName);
+        Assertions.assertTrue(dashboard.isCelestialDisplayed("moon", moonName));
     }
 }

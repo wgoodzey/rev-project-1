@@ -12,8 +12,8 @@ import java.time.Duration;
 import static com.revature.TestRunner.*;
 
 public class deleteMoon {
-    @Given("there is a moon that wants to needs to be deleted")
-    public void thereIsAMoonThatWantsToNeedsToBeDeleted() {
+    @Given("there is a moon on the dashboard")
+    public void ThereIsaMoonOnTheDashboard() {
         loginPage.openLoginPage();
         loginPage.enterUsernameAndPasswordInputs("Batman", "Iamthenight1939");
         loginPage.clickLoginButton();

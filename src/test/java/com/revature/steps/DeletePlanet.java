@@ -12,8 +12,8 @@ import java.time.Duration;
 import static com.revature.TestRunner.*;
 
 public class DeletePlanet {
-    @Given("there is a planet that wants to needs to be deleted")
-    public void thereIsAPlanetThatWantsToNeedsToBeDeleted() {
+    @Given("there is a planet on the dashboard")
+    public void ThereIsAPlanetOnTheDashboard() {
         loginPage.openLoginPage();
         loginPage.enterUsernameAndPasswordInputs("Batman", "Iamthenight1939");
         loginPage.clickLoginButton();

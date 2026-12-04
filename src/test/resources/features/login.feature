@@ -1,4 +1,6 @@
+@Login
 Feature: Login page
+  @CanLogin
   Scenario Outline: Users can log in with their password
     Given user is on the login page
     When user logs in with "<existing username>" and "<matching password>"
@@ -9,6 +11,7 @@ Feature: Login page
       |Batman           |Iamthenight1939  |
       |Superman         |Iamop1938        |
 
+  @WrongPassword
   Scenario Outline: Users cannot log in without *their* password
     Given user is on the login page
     When user logs in with "<existing username>" and "<non-matching password>"
@@ -20,6 +23,7 @@ Feature: Login page
       |Superman         |                     |
       |Batman           |password             |
 
+  @BeRegistered
   Scenario Outline: Unregistered users cannot log in
     Given user is on the login page
     When user logs in with "<unregistered username>" and "<password>"
@@ -30,6 +34,7 @@ Feature: Login page
       |cbzoozoom7           |Iamthenight1939|
       |EricTrainingRev      |validPassword123|
 
+  @ToRegistration
   Scenario: User clicks link to registration page
     Given user is on the login page
     When user clicks registration link

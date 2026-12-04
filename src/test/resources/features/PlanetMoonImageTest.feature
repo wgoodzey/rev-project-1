@@ -1,3 +1,4 @@
+@Image
 Feature: Planet and Moon Images Tests
   1. Planets/Moons should allow adding an associated image
   2. Planet/Moon images should not be required for the data to be added to the database
@@ -6,6 +7,7 @@ Feature: Planet and Moon Images Tests
   Background:
     Given the user is logged in and on the home page
 
+  @AddPlanetImage
   Scenario Outline: Adding a planet with an image file
     Given planet is selected in the dropdown
     When  a unique planet name and image file "<filename>" is added
@@ -19,6 +21,7 @@ Feature: Planet and Moon Images Tests
       | animated.gif       | rejected         |
       | document.txt       | rejected         |
 
+  @AddMoonImage
   Scenario Outline: Adding a moon with an image file
     Given moon is selected in the dropdown
     When  a unique moon name and valid orbited planet id and image file "<filename>" is added
@@ -32,11 +35,13 @@ Feature: Planet and Moon Images Tests
       | animated.gif       | rejected         |
       | document.txt       | rejected         |
 
+  @AddPlanetNoImage
   Scenario: Adding a planet without an image file
     Given planet is selected in the dropdown
     When  a unique planet name is provided
     Then  the planet is successfully added and displayed on the home page
 
+  @AddMoonImage
   Scenario: Adding a moon without an image file
     Given moon is selected in the dropdown
     When  a unique moon name and valid orbited planet id is provided

@@ -30,3 +30,8 @@ Feature: As a user I want to securely access my account so I can interact with t
       |unregistered username|password|
       |cbzoozoom7           |Iamthenight1939|
       |EricTrainingRev      |validPassword123|
+
+  Scenario: User clicks link to registration page
+    Given user is on the login page
+    When user clicks registration link
+    Then user is taken to registration page

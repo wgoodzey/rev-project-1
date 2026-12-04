@@ -18,7 +18,6 @@ Feature: Planet and Moon Images Tests
       | tiger.jpg          | success          |
       | animated.gif       | rejected         |
       | document.txt       | rejected         |
-#      | fake_image.jpeg    | rejected         |
 
   Scenario Outline: Adding a moon with an image file
     Given moon is selected in the dropdown
@@ -32,7 +31,6 @@ Feature: Planet and Moon Images Tests
       | tiger.jpg          | success          |
       | animated.gif       | rejected         |
       | document.txt       | rejected         |
-#      | fake_image.jpeg    | rejected         |
 
   Scenario: Adding a planet without an image file
     Given planet is selected in the dropdown

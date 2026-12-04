@@ -8,6 +8,11 @@ import io.cucumber.java.en.When;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.NoAlertPresentException;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 import static com.revature.TestRunner.*;
 
@@ -15,6 +20,8 @@ public class RegistrationTests {
     @Given("user is on the registration page")
     public void userIsOnTheRegistrationPage() {
         registrationPage.navigateTo();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        wait.until(ExpectedConditions.titleContains("Account Creation")); // TODO: replace this literal with a constant
     }
 
     @When("user submits {string} and {string}")
@@ -26,11 +33,12 @@ public class RegistrationTests {
     // TODO: move helper function to utils package?
     private Alert switchToAlert() {
         Alert alert = null;
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(1));
         try {
+            wait.until(ExpectedConditions.alertIsPresent());
             alert = driver.switchTo().alert();
-        } catch (NoAlertPresentException e) {
+        } catch (TimeoutException | NoAlertPresentException e) {
             Assertions.fail();
-            System.out.println("Functions continue after assertions");
         }
         return alert;
     }
@@ -59,6 +67,7 @@ public class RegistrationTests {
     @And("user can log in with {string} and {string}")
     public void userCanLogInWith(String username, String password) {
         logIn(username, password);
+        loginPage.waitForPageToChange();
         Assertions.assertEquals("Home", driver.getTitle());
     }
 

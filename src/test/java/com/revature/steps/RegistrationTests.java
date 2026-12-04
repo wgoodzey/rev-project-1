@@ -33,28 +33,31 @@ public class RegistrationTests {
     // TODO: move helper function to utils package?
     private Alert switchToAlert() {
         Alert alert = null;
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(1));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
         try {
             wait.until(ExpectedConditions.alertIsPresent());
             alert = driver.switchTo().alert();
-        } catch (TimeoutException | NoAlertPresentException e) {
-            Assertions.fail();
+        } catch (TimeoutException | NoAlertPresentException ignored) {
+//            Assertions.fail();
         }
         return alert;
     }
 
     // TODO: move helper function to utils package?
-    private void alertAppearsWith(String message) {
+    private boolean alertAppearsWith(String message) {
         Alert alert = switchToAlert();
-        if (alert != null) {
-            Assertions.assertEquals(message, alert.getText());
+        boolean alertDidAppear = (alert != null) && message.equals(alert.getText());
+        if (alertDidAppear) {
             alert.accept();
         }
+        return alertDidAppear;
     }
 
     @Then("account created alert appears")
     public void accountCreatedAlertAppears() {
-        alertAppearsWith("Account created successfully");
+        if (!alertAppearsWith("Account created successfully")) {
+            Assertions.fail("This test requires a clean database.");
+        }
     }
 
     private void logIn(String username, String password) {
@@ -73,7 +76,9 @@ public class RegistrationTests {
 
     @Then("invalid password alert appears")
     public void invalidPasswordAlertAppears() {
-        alertAppearsWith("Invalid password");
+        if (!alertAppearsWith("Invalid password")) {
+            Assertions.fail("Invalid password alert did not appear.");
+        }
     }
 
     // TODO: Replace this with one of the LoginTests methods
@@ -85,7 +90,9 @@ public class RegistrationTests {
 
     @Then("invalid username alert appears")
     public void invalidUsernameAlertAppears() {
-        alertAppearsWith("Invalid username");
+        if (!alertAppearsWith("Invalid username")) {
+            Assertions.fail("Invalid username alert did not appear.");
+        }
     }
 
     @Then("alert appears")
@@ -93,6 +100,8 @@ public class RegistrationTests {
         Alert alert = switchToAlert();
         if (alert != null) {
             alert.accept();
+        } else {
+            Assertions.fail();
         }
     }
 

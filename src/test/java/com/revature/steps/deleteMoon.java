@@ -4,7 +4,6 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.jupiter.api.Assertions;
-import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -22,8 +21,13 @@ public class deleteMoon {
         new WebDriverWait(driver, Duration.ofSeconds(2))
                 .until(ExpectedConditions.titleIs("Home"));
 
-        dashboard.createMoon("DELETE THIS MOON", "1");
+        dashboard.waitForCelestialDisplayed("planet", "Earth");
+        if (dashboard.isCelestialDisplayed("moon", "DELETE THIS MOON")) {
+            dashboard.deleteCelestial("moon", "DELETE THIS MOON");
+        }
 
+        dashboard.createMoon("DELETE THIS MOON", "1");
+        dashboard.waitForCelestialDisplayed("moon", "DELETE THIS MOON");
 
         Assertions.assertTrue(dashboard.isCelestialDisplayed("moon", "DELETE THIS MOON"));
     }

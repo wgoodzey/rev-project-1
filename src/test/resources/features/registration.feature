@@ -2,7 +2,7 @@ Feature: Account registration page
   Scenario Outline: User registers with a valid username and password
     Given user is on the registration page
     When user submits "<valid username>" and "<valid password>"
-    Then account created alert appears
+    Then "Account created successfully" alert appears
     And user can log in with "<valid username>" and "<valid password>"
     Examples:
       | valid username | valid password |
@@ -13,7 +13,7 @@ Feature: Account registration page
   Scenario Outline: User registers with a valid username and invalid password
     Given user is on the registration page
     When user submits "<valid username>" and "<invalid password>"
-    Then invalid password alert appears
+    Then "Invalid password" alert appears
     And user cannot log in with "<valid username>" and "<invalid password>"
     Examples:
     |valid username|invalid password|
@@ -28,7 +28,7 @@ Feature: Account registration page
   Scenario Outline: User registers with an invalid username and valid password
     Given user is on the registration page
     When user submits "<invalid username>" and "<valid password>"
-    Then invalid username alert appears
+    Then "Invalid username" alert appears
     And user cannot log in with "<invalid username>" and "<valid password>"
     Examples:
       |invalid username|valid password|

@@ -1,4 +1,7 @@
+@Registraion
 Feature: Account registration page
+
+  @RegisterValid
   Scenario Outline: User registers with a valid username and password
     Given user is on the registration page
     When user submits "<valid username>" and "<valid password>"
@@ -10,6 +13,7 @@ Feature: Account registration page
     |U_3r-U_3r-U_3r-U_3r-U_3r-U_3r-|Pass5Pass5Pass5Pass5Pass5Pass5|
     |user1                         |Pass5                         |
 
+  @RegisterInvalidPassword
   Scenario Outline: User registers with a valid username and invalid password
     Given user is on the registration page
     When user submits "<valid username>" and "<invalid password>"
@@ -25,6 +29,7 @@ Feature: Account registration page
     |user1                         |5Pass5Pass5Pass5Pass5Pass5     |
     |U_3r-                         |Uddrd                          |
 
+  @RegisterInvalidUsername
   Scenario Outline: User registers with an invalid username and valid password
     Given user is on the registration page
     When user submits "<invalid username>" and "<valid password>"
@@ -41,6 +46,7 @@ Feature: Account registration page
     |U_3r/                          |Pass5Pass5Pass5Pass5Pass5Pass5|
     |4_3rdgfds                      |Pass5                         |
 
+  @RegisterInvalid
   Scenario Outline: User registers with an invalid username and invalid password
     Given user is on the registration page
     When user submits "<invalid username>" and "<invalid password>"
@@ -57,6 +63,7 @@ Feature: Account registration page
     |U_3r/                          |Uddrd                          |
     |4_3rdgfds                      |5ass                           |
 
+  @RegisterPre-existing
   Scenario Outline: User tries to register a preexisting user
     Given user is on the registration page
     When user submits "<existing username>" and "<non-matching password>"
@@ -69,6 +76,7 @@ Feature: Account registration page
     |Batman           |Pass5Pass5Pass5Pass5Pass5Pass5|
     |Superman         |Pass5                         |
 
+  @ToLogin
   Scenario: User clicks link to login page
     Given user is on the registration page
     When user clicks login link

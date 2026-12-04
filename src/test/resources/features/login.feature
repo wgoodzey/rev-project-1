@@ -1,5 +1,4 @@
-Feature: As a user I want to securely access my account so I can interact with the Planetarium in a secure environment
-
+Feature: Login page
   Scenario Outline: Users can log in with their password
     Given user is on the login page
     When user logs in with "<existing username>" and "<matching password>"
@@ -10,7 +9,7 @@ Feature: As a user I want to securely access my account so I can interact with t
       |Batman           |Iamthenight1939  |
       |Superman         |Iamop1938        |
 
-  Scenario Outline: Users cannot login without their password
+  Scenario Outline: Users cannot log in without *their* password
     Given user is on the login page
     When user logs in with "<existing username>" and "<non-matching password>"
     Then user receives invalid credentials alert
@@ -30,3 +29,8 @@ Feature: As a user I want to securely access my account so I can interact with t
       |unregistered username|password|
       |cbzoozoom7           |Iamthenight1939|
       |EricTrainingRev      |validPassword123|
+
+  Scenario: User clicks link to registration page
+    Given user is on the login page
+    When user clicks registration link
+    Then user is taken to registration page

@@ -53,18 +53,6 @@ public class Dashboard {
     @FindBy(css = "#inputContainer .submit-button")
     private WebElement submitButton;
 
-    @FindBy(css = "locationSelect")
-    public List<WebElement> locationSelectOptions;
-
-    @FindBy(id = "moonNameInput")
-    private WebElement moonNameInput;
-
-    @FindBy(id = "planetNameInput")
-    private WebElement planetNameInput;
-
-    @FindBy(id = "orbitedPlanetInput")
-    private WebElement orbitedPlanetInput;
-
     public Dashboard(WebDriver driver) {
         this.driver = driver;
 
@@ -88,6 +76,12 @@ public class Dashboard {
     }
 
     public void selectType(String type) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        WebElement dropdown = wait.until(
+                ExpectedConditions.elementToBeClickable(locationSelect)
+        );
+
         new Select(locationSelect).selectByValue(type);
     }
 
@@ -105,16 +99,52 @@ public class Dashboard {
 
     // table rows are: Type | ID | Name | Owner | Image
     public boolean isCelestialDisplayed(String type, String name) {
+        try {
+            WebElement table = driver.findElement(By.id("celestialTable"));
+
+            List<WebElement> rows =
+                    table.findElements(By.tagName("tr"));
+
+            for (WebElement row : rows) {
+                List<WebElement> cells =
+                        row.findElements(By.tagName("td"));
+
+                if (cells.size() >= 3
+                        && cells.get(0).getText().equals(type)
+                        && cells.get(2).getText().equals(name)) {
+                    return true;
+                }
+            }
+
+            return false;
+
+        } catch (org.openqa.selenium.StaleElementReferenceException e) {
+            return false;
+        }
+    }
+
+    public boolean isCelestialImageDisplayed(String type, String name) {
         List<WebElement> rows = celestialTable.findElements(By.tagName("tr"));
 
         for (WebElement row : rows) {
             List<WebElement> cells = row.findElements(By.tagName("td"));
 
-            if (cells.size() >= 3 && cells.get(0).getText().equals(type) && cells.get(2).getText().equals(name)) {
-                return true;
+            if (cells.size() >= 5
+                    && cells.get(0).getText().equals(type)
+                    && cells.get(2).getText().equals(name)) {
+
+                List<WebElement> images = cells.get(4).findElements(By.tagName("img"));
+                if (images.isEmpty()) {
+                    return false;
+                }
+
+                WebElement img = images.get(0);
+                String src = img.getAttribute("src");
+                String naturalWidth = img.getAttribute("naturalWidth");
+
+                return src != null && !src.isBlank() && naturalWidth != null && !naturalWidth.equals("0");
             }
         }
-
         return false;
     }
 
@@ -137,8 +167,6 @@ public class Dashboard {
         }
 
         submitButton.click();
-
-        waitForCelestialDisplayed("moon", moonName);
     }
 
     public void createPlanet(String planetName){
@@ -159,8 +187,6 @@ public class Dashboard {
         }
 
         submitButton.click();
-
-        waitForCelestialDisplayed("planet", planetName);
     }
 
     public void waitForCelestialDisplayed(String type, String name) {

@@ -1,5 +1,6 @@
 package com.revature.steps;
 
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -38,5 +39,16 @@ public class LoginTests {
         Alert alert = driver.switchTo().alert();
         Assertions.assertEquals("Invalid credentials", alert.getText());
         alert.accept();
+    }
+
+    @When("user clicks registration link")
+    public void userClicksRegistrationLink() {
+        loginPage.clickCreateAnAccountLink();
+    }
+
+    @Then("user is taken to registration page")
+    public void userIsTakenToRegistrationPage() {
+        loginPage.waitForPageToChange();
+        Assertions.assertEquals("Account Creation", driver.getTitle());
     }
 }

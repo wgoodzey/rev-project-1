@@ -1,4 +1,4 @@
-@Registraion
+@Registration
 Feature: Account registration page
 
   @RegisterValid

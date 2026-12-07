@@ -43,23 +43,6 @@ public class RegistrationTests {
         return alert;
     }
 
-    // TODO: move helper function to utils package?
-    private boolean alertAppearsWith(String message) {
-        Alert alert = switchToAlert();
-        boolean alertDidAppear = (alert != null) && message.equals(alert.getText());
-        if (alertDidAppear) {
-            alert.accept();
-        }
-        return alertDidAppear;
-    }
-
-    @Then("account created alert appears")
-    public void accountCreatedAlertAppears() {
-        if (!alertAppearsWith("Account created successfully")) {
-            Assertions.fail("This test requires a clean database.");
-        }
-    }
-
     private void logIn(String username, String password) {
         loginPage.openLoginPage();
         loginPage.enterUsernameAndPasswordInputs(username, password);
@@ -74,25 +57,11 @@ public class RegistrationTests {
         Assertions.assertEquals("Home", driver.getTitle());
     }
 
-    @Then("invalid password alert appears")
-    public void invalidPasswordAlertAppears() {
-        if (!alertAppearsWith("Invalid password")) {
-            Assertions.fail("Invalid password alert did not appear.");
-        }
-    }
-
     // TODO: Replace this with one of the LoginTests methods
     @And("user cannot log in with {string} and {string}")
     public void userCannotLogInWithAnd(String username, String password) {
         logIn(username, password);
         alertAppears();
-    }
-
-    @Then("invalid username alert appears")
-    public void invalidUsernameAlertAppears() {
-        if (!alertAppearsWith("Invalid username")) {
-            Assertions.fail("Invalid username alert did not appear.");
-        }
     }
 
     @Then("alert appears")

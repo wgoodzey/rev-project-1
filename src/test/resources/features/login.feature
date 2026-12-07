@@ -15,7 +15,7 @@ Feature: Login page
   Scenario Outline: Users cannot log in without *their* password
     Given user is on the login page
     When user logs in with "<existing username>" and "<non-matching password>"
-    Then user receives invalid credentials alert
+    Then "Invalid credentials" alert appears
 
     Examples:
       |existing username|non-matching password|
@@ -27,7 +27,7 @@ Feature: Login page
   Scenario Outline: Unregistered users cannot log in
     Given user is on the login page
     When user logs in with "<unregistered username>" and "<password>"
-    Then user receives invalid credentials alert
+    Then "Invalid credentials" alert appears
 
     Examples:
       |unregistered username|password|

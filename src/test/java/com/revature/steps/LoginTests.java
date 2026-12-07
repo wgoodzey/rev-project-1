@@ -32,12 +32,12 @@ public class LoginTests {
         Assertions.assertEquals("Home", driver.getTitle());
     }
 
-    @Then("user receives invalid credentials alert")
-    public void userReceivesInvalidCredentialsAlert() {
+    @Then("{string} alert appears")
+    public void alertAppears(String alertText) { // TODO: move to utility class?
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
         wait.until(ExpectedConditions.alertIsPresent());
         Alert alert = driver.switchTo().alert();
-        Assertions.assertEquals("Invalid credentials", alert.getText());
+        Assertions.assertEquals(alertText, alert.getText());
         alert.accept();
     }
 

@@ -20,7 +20,7 @@ public class PlanetMoonImageTestsSteps {
 
     private boolean wasCelestialAdded(String type, String name) {
         try {
-            new WebDriverWait(driver, Duration.ofSeconds(5))
+            new WebDriverWait(driver, Duration.ofSeconds(2))
                     .until(dashboardDriver ->
                             dashboard.isCelestialDisplayed(type, name));
 

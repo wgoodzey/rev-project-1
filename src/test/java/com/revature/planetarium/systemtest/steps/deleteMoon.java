@@ -1,4 +1,4 @@
-package com.revature.systemtest.steps;
+package com.revature.planetarium.systemtest.steps;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -9,7 +9,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-import static com.revature.systemtest.SystemTestRunner.*;
+import static com.revature.planetarium.systemtest.SystemTestRunner.*;
 
 public class deleteMoon {
     @Given("there is a moon on the dashboard")

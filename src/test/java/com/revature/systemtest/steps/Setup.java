@@ -1,16 +1,16 @@
-package com.revature.steps;
+package com.revature.systemtest.steps;
 
 import com.revature.planetarium.Main;
 import com.revature.planetarium.utility.test.Utility;
-import com.revature.pom.Dashboard;
-import com.revature.pom.LoginPOM;
-import com.revature.pom.Registration;
+import com.revature.systemtest.pom.Dashboard;
+import com.revature.systemtest.pom.LoginPOM;
+import com.revature.systemtest.pom.Registration;
 import io.cucumber.java.BeforeAll;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 import java.io.IOException;
 
-import static com.revature.TestRunner.*;
+import static com.revature.systemtest.SystemTestRunner.*;
 
 public class Setup {
     @BeforeAll

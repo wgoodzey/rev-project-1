@@ -1,4 +1,4 @@
-package com.revature.utils;
+package com.revature.systemtest.utils;
 
 public class NameValidation {
     public static boolean isValidName(String celestialObject) {

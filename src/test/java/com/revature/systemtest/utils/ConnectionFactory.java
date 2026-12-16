@@ -1,4 +1,4 @@
-package com.revature.utils;
+package com.revature.systemtest.utils;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

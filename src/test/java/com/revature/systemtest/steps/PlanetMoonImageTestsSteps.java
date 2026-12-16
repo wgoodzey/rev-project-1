@@ -1,6 +1,6 @@
-package com.revature.steps;
+package com.revature.systemtest.steps;
 
-import static com.revature.TestRunner.*;
+import static com.revature.systemtest.SystemTestRunner.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;

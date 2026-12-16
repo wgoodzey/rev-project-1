@@ -1,6 +1,6 @@
-package com.revature.steps;
+package com.revature.systemtest.steps;
 
-import com.revature.utils.Validation;
+import com.revature.systemtest.utils.Validation;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -15,8 +15,8 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.Duration;
 
-import static com.revature.TestRunner.*;
-import static com.revature.utils.ConnectionFactory.getConnection;
+import static com.revature.systemtest.SystemTestRunner.*;
+import static com.revature.systemtest.utils.ConnectionFactory.getConnection;
 
 public class DashboardTests {
 

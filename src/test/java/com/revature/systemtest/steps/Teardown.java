@@ -1,4 +1,4 @@
-package com.revature.steps;
+package com.revature.systemtest.steps;
 
 import io.cucumber.java.After;
 import io.cucumber.java.AfterAll;
@@ -11,8 +11,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-import static com.revature.TestRunner.*;
-import static com.revature.TestRunner.driver;
+import static com.revature.systemtest.SystemTestRunner.*;
+import static com.revature.systemtest.SystemTestRunner.driver;
 
 public class Teardown {
     @AfterAll

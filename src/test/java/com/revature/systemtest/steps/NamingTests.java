@@ -1,4 +1,4 @@
-package com.revature.steps;
+package com.revature.systemtest.steps;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Assertions;
 import java.util.HashSet;
 import java.util.Set;
 
-import static com.revature.TestRunner.dashboard;
+import static com.revature.systemtest.SystemTestRunner.dashboard;
 
 public class NamingTests {
     private String moonName;

@@ -1,6 +1,6 @@
-package com.revature.pom;
+package com.revature.systemtest.pom;
 
-import com.revature.utils.Validation;
+import com.revature.systemtest.utils.Validation;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;

@@ -1,6 +1,5 @@
-package com.revature.steps;
+package com.revature.systemtest.steps;
 
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -11,7 +10,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-import static com.revature.TestRunner.*;
+import static com.revature.systemtest.SystemTestRunner.*;
 
 public class LoginTests {
 

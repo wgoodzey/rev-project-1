@@ -13,7 +13,7 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 @Suite
 @IncludeEngines("cucumber")
 @SelectPackages("features")
-@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.revature.steps")
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.revature.systemtest.steps")
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty, html:reports/cucumber-report.html, junit:reports/cucumber-report.xml")
 public class SystemTestRunner {
     public static WebDriver driver;

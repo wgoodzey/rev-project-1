@@ -1,7 +1,7 @@
-package com.revature;
+package com.revature.planetarium;
 
-import com.revature.systemtest.SystemTestRunner;
-import com.revature.unittest.UnitTestRunner;
+import com.revature.planetarium.systemtest.SystemTestRunner;
+import com.revature.planetarium.unittest.UnitTestRunner;
 import org.junit.platform.suite.api.ConfigurationParameter;
 import org.junit.platform.suite.api.SelectClasses;
 import org.junit.platform.suite.api.Suite;

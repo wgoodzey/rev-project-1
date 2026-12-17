@@ -1,4 +1,4 @@
-package com.revature.unittest.servicelayer;
+package com.revature.planetarium.unittest.service;
 
 import com.revature.planetarium.entities.Planet;
 import com.revature.planetarium.repository.planet.PlanetDaoImp;

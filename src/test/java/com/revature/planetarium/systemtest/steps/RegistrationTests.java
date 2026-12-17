@@ -1,4 +1,4 @@
-package com.revature.systemtest.steps;
+package com.revature.planetarium.systemtest.steps;
 
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -13,7 +13,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-import static com.revature.systemtest.SystemTestRunner.*;
+import static com.revature.planetarium.systemtest.SystemTestRunner.*;
 
 public class RegistrationTests {
     @Given("user is on the registration page")

@@ -1,0 +1,11 @@
+package com.revature.planetarium.integrationtest;
+
+import org.junit.platform.suite.api.ConfigurationParameter;
+import org.junit.platform.suite.api.Suite;
+
+import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
+
+@Suite(failIfNoTests = false)
+@ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty")
+public class IntegrationTestRunner {
+}

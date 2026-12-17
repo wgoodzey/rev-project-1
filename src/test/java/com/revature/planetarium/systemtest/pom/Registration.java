@@ -1,4 +1,4 @@
-package com.revature.systemtest.pom;
+package com.revature.planetarium.systemtest.pom;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;

@@ -1,6 +1,6 @@
-package com.revature.systemtest.steps;
+package com.revature.planetarium.systemtest.steps;
 
-import com.revature.systemtest.utils.Validation;
+import com.revature.planetarium.systemtest.utils.Validation;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.jupiter.api.Assertions;
@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Assertions;
 import java.sql.Connection;
 import java.sql.SQLException;
 
-import static com.revature.systemtest.utils.ConnectionFactory.getConnection;
+import static com.revature.planetarium.systemtest.utils.ConnectionFactory.getConnection;
 
 public class DatabaseTests {
     private boolean celestialObjectExists;

@@ -10,12 +10,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.sql.SQLException;
 import java.util.Map;
-import java.util.Optional;
 import java.util.UUID;
-
-import static com.revature.planetarium.utility.PlanetariumSetup.moonDao;
 
 public class MoonTests {
     private static String planetarium;

@@ -1,27 +1,24 @@
 package com.revature.planetarium.unittest.service;
 
 import com.revature.planetarium.entities.User;
+import com.revature.planetarium.exceptions.UserFail;
 import com.revature.planetarium.repository.user.UserDao;
 import com.revature.planetarium.service.user.UserService;
 import com.revature.planetarium.service.user.UserServiceImp;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.CsvFileSource;
 import org.mockito.Mockito;
 
 import java.sql.SQLException;
 import java.util.Optional;
 
 public class UserServiceTests {
+
     @ParameterizedTest
-    @CsvSource({"38,Superman,krypton",
-    "96,Batman,supersecurepassword48"})
+    @CsvFileSource(resources = "/test-data/users.csv",  numLinesToSkip = 1)
     public void authenticationSuccess(int id, String username, String password) {
-        User testUser = new User(id, username, password);
-//        User tester = Mockito.mock(User.class);
-//        Mockito.when(tester.getId()).thenReturn(0);
-//        Mockito.when(tester.getUsername()).thenReturn(username);
-//        Mockito.when(tester.getPassword()).thenReturn(password);
+        User testUser = new User(0, username, password);
         UserDao userDao = Mockito.mock(UserDao.class);
         try {
             Mockito.when(userDao.findUserByUsername(username))
@@ -32,5 +29,20 @@ public class UserServiceTests {
         Assertions.assertEquals(id, returned.getId());
         Assertions.assertEquals(username, returned.getUsername());
         Assertions.assertNull(returned.getPassword());
+    }
+
+    @ParameterizedTest
+    @CsvFileSource(resources = {"/test-data/users.csv", "/test-data/users-invalid-usernames.csv"}, numLinesToSkip = 1)
+    public void authenticationInvalidUsername(int id, String username, String password) {
+        User testUser = new User(0, username, password);
+        UserDao userDao = Mockito.mock(UserDao.class);
+        try {
+            Mockito.when(userDao.findUserByUsername(username))
+                    .thenReturn(Optional.empty());
+        } catch (SQLException ignored) {}
+        UserService userService = new UserServiceImp(userDao);
+        Assertions.assertThrowsExactly(UserFail.class,
+                () -> userService.authenticate(testUser),
+                "Invalid credentials");
     }
 }

@@ -1,0 +1,32 @@
+package com.revature.planetarium.unittest.service;
+
+import com.revature.planetarium.entities.User;
+import com.revature.planetarium.repository.user.UserDao;
+import com.revature.planetarium.service.user.UserService;
+import com.revature.planetarium.service.user.UserServiceImp;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvFileSource;
+import org.mockito.Mockito;
+
+import java.sql.SQLException;
+import java.util.Optional;
+
+public class UserServiceTests {
+
+    @ParameterizedTest
+    @CsvFileSource(resources = {"/test-data/users.csv"}, numLinesToSkip = 1)
+    public void createUserSuccess(int id, String username, String password) {
+        User user = new User(0, username, password);
+        UserDao userDao = Mockito.mock(UserDao.class);
+        try {
+            Mockito.when(userDao.findUserByUsername(username))
+                    .thenReturn(Optional.empty());
+            Mockito.when(userDao.createUser(user))
+                    .thenReturn(Optional.of(new User(id, username, password)));
+        } catch (SQLException ignored) {}
+        UserService userService = new UserServiceImp(userDao);
+        String result = userService.createUser(user);
+        Assertions.assertEquals("User created successfully", result);
+    }
+}

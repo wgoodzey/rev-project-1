@@ -101,6 +101,36 @@ public class MoonTests {
                 .statusCode(HttpStatus.BAD_REQUEST.code);
     }
 
+    @Test
+    public void createMoonInvalidMoonName() {
+        Moon moon = new Moon(1, "", 1);
+
+        RestAssured.given()
+                .cookie("JSESSIONID", cookie)
+                .contentType(ContentType.JSON)
+                .body(moon)
+                .when()
+                .post(planetarium + "/planet/1/moon")
+                .then()
+                .log().ifValidationFails()
+                .statusCode(HttpStatus.BAD_REQUEST.code);
+    }
+
+    @Test
+    public void createMoonInvalidPlanetId() {
+        Moon moon = new Moon(1, generateRandomMoonName(), 1000);
+
+        RestAssured.given()
+                .cookie("JSESSIONID", cookie)
+                .contentType(ContentType.JSON)
+                .body(moon)
+                .when()
+                .post(planetarium + "/planet/1/moon")
+                .then()
+                .log().ifValidationFails()
+                .statusCode(HttpStatus.BAD_REQUEST.code);
+    }
+
     private String generateRandomMoonName() {
         return "Moon_" + UUID.randomUUID().toString().substring(0, 8);
     }

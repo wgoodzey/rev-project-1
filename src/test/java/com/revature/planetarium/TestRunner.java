@@ -1,5 +1,6 @@
 package com.revature.planetarium;
 
+import com.revature.planetarium.integrationtest.IntegrationTestRunner;
 import com.revature.planetarium.systemtest.SystemTestRunner;
 import com.revature.planetarium.unittest.UnitTestRunner;
 import org.junit.platform.suite.api.ConfigurationParameter;
@@ -10,6 +11,7 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 
 @Suite
 @SelectClasses({
+        IntegrationTestRunner.class,
         SystemTestRunner.class,
         UnitTestRunner.class
 })

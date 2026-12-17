@@ -61,4 +61,22 @@ public class UserServiceTests {
                 "Invalid credentials");
     }
 
+    @ParameterizedTest
+    @CsvFileSource(
+            resources = {"/test-data/users.csv",
+                    "/test-data/users-invalid-usernames.csv",
+                    "/test-data/users-invalid-passwords.csv"},
+            numLinesToSkip = 1)
+    public void authenticationThrows(int id, String username, String password) {
+        User testUser = new User(0, username, password);
+        UserDao userDao = Mockito.mock(UserDao.class);
+        try {
+            Mockito.when(userDao.findUserByUsername(username))
+                    .thenThrow(new SQLException("mock"));
+        } catch (SQLException ignored) {}
+        UserService userService = new UserServiceImp(userDao);
+        Assertions.assertThrowsExactly(SQLException.class,
+                () -> userService.authenticate(testUser),
+                "Invalid credentials");
+    }
 }

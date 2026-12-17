@@ -10,8 +10,12 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.sql.SQLException;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
+
+import static com.revature.planetarium.utility.PlanetariumSetup.moonDao;
 
 public class MoonTests {
     private static String planetarium;
@@ -52,7 +56,7 @@ public class MoonTests {
                 .post(planetarium + "/planet/1/moon")
                 .then()
                 .log().ifValidationFails()
-                .statusCode(HttpStatus.CREATED.code);
+                .statusCode(StatusCode.CREATED.code);
     }
 
     @ParameterizedTest
@@ -75,7 +79,7 @@ public class MoonTests {
                 .post(planetarium + "/planet/1/moon")
                 .then()
                 .log().ifValidationFails()
-                .statusCode(HttpStatus.CREATED.code);
+                .statusCode(StatusCode.CREATED.code);
     }
 
     @ParameterizedTest
@@ -98,7 +102,7 @@ public class MoonTests {
                 .post(planetarium + "/planet/1/moon")
                 .then()
                 .log().ifValidationFails()
-                .statusCode(HttpStatus.BAD_REQUEST.code);
+                .statusCode(StatusCode.BAD_REQUEST.code);
     }
 
     @Test
@@ -113,7 +117,7 @@ public class MoonTests {
                 .post(planetarium + "/planet/1/moon")
                 .then()
                 .log().ifValidationFails()
-                .statusCode(HttpStatus.BAD_REQUEST.code);
+                .statusCode(StatusCode.BAD_REQUEST.code);
     }
 
     @Test
@@ -128,7 +132,45 @@ public class MoonTests {
                 .post(planetarium + "/planet/1/moon")
                 .then()
                 .log().ifValidationFails()
-                .statusCode(HttpStatus.BAD_REQUEST.code);
+                .statusCode(StatusCode.BAD_REQUEST.code);
+    }
+
+    @Test
+    @Disabled("Doesn't work yet")
+    public void deleteMoonValidId() {
+        Moon createdMoon = new Moon(1, generateRandomMoonName(), 1);
+
+        int createdMoonId = createdMoon.getMoonId();
+
+        RestAssured.given()
+                .cookie("JSESSIONID", cookie)
+                .when()
+                .delete(planetarium + "/moon/" + createdMoonId)
+                .then()
+                .log().ifValidationFails()
+                .statusCode(StatusCode.NO_CONTENT.code);
+    }
+
+    @Test
+    public void deleteMoonDoesNotExist() {
+        RestAssured.given()
+                .cookie("JSESSIONID", cookie)
+                .when()
+                .delete(planetarium + "/moon/1000")
+                .then()
+                .log().ifValidationFails()
+                .statusCode(StatusCode.BAD_REQUEST.code);
+    }
+
+    @Test
+    public void deleteMoonInvalidId() {
+        RestAssured.given()
+                .cookie("JSESSIONID", cookie)
+                .when()
+                .delete(planetarium + "/moon/invalid_id")
+                .then()
+                .log().ifValidationFails()
+                .statusCode(StatusCode.BAD_REQUEST.code);
     }
 
     private String generateRandomMoonName() {

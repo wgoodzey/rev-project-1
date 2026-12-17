@@ -1,6 +1,6 @@
 package com.revature.planetarium.integrationtest.api;
 
-public enum HttpStatus {
+public enum StatusCode {
     OK(200),
     CREATED(201),
     ACCEPTED(202),
@@ -19,7 +19,7 @@ public enum HttpStatus {
 
     public final int code;
 
-    HttpStatus(int code) {
+    StatusCode(int code) {
         this.code = code;
     }
 }

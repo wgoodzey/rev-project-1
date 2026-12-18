@@ -10,9 +10,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.when;
-import static org.hamcrest.Matchers.equalTo;
 
 public class PlanetApiTest {
 
@@ -61,9 +64,34 @@ public class PlanetApiTest {
                 .body(planet)
                 .cookie("JSESSIONID", sessionId)
             .when()
-                .post("/planetarium/user/" + 1 + "/planet")
+                .post("/planetarium/user/1/planet")
             .then()
                 .statusCode(expectedStatus);
 
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "valid_photo.jpeg, 201",
+            "valid_icon.png, 201",
+            "document.txt, 400",
+            "animated.gif, 400",
+    })
+    void CreatePlanetImageTest(String imageFile, int expectedStatus) {
+        Path imagePath = Path.of("src/test/resources/images/" + imageFile);
+        try {
+            byte[] imageBytes = Files.readAllBytes(imagePath);
+            Planet planet = new Planet(5, "planetName", 1, imageBytes);
+            given()
+                    .contentType(ContentType.JSON)
+                    .body(planet)
+                    .cookie("JSESSIONID", sessionId)
+                    .when()
+                    .post("/planetarium/user/1/planet")
+                    .then()
+                    .statusCode(expectedStatus);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

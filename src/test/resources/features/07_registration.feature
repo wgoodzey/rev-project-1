@@ -21,7 +21,7 @@ Feature: Account registration page
     And user cannot log in with "<valid username>" and "<invalid password>"
     Examples:
     |valid username|invalid password|
-    |U_3r-         |5ass            |
+    |U_3r-                         |5ass|
     |U_3r-U_3r-U_3r-U_3r-U_3r-U_3r-|5Pass5Pass5Pass5Pass5Pass5|
     |user1                         |Pass5Pass5Pass5Pass5Pass5000000|
     |U_3r-                         |Uddrd                          |

@@ -64,6 +64,13 @@
             <artifactId>json-path-jayway</artifactId>
             <version>7.0.0</version>
         </dependency>
+        <!-- Source: https://mvnrepository.com/artifact/io.rest-assured/rest-assured -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>7.0.0</version>
+            <scope>test</scope>
+        </dependency>
 
         <!-- This contains the API and Engine bundled together -->
         <!-- Source: https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter -->

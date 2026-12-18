@@ -47,13 +47,13 @@ public class UserServiceTests {
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = {"/test-data/users.csv", "/test-data/users-invalid-passwords.csv"}, numLinesToSkip = 1)
-    public void authenticationInvalidPassword(int id, String username, String password) {
-        User testUser = new User(0, username, password);
+    @CsvFileSource(resources = "/test-data/users-2-passwords.csv", numLinesToSkip = 1)
+    public void authenticationInvalidPassword(int id, String username, String goodPassword, String badPassword) {
+        User testUser = new User(0, username, badPassword);
         UserDao userDao = Mockito.mock(UserDao.class);
         try {
             Mockito.when(userDao.findUserByUsername(username))
-                    .thenReturn(Optional.of(new User(id, username, password + '7')));
+                    .thenReturn(Optional.of(new User(id, username, goodPassword)));
         } catch (SQLException ignored) {}
         UserService userService = new UserServiceImp(userDao);
         Assertions.assertThrowsExactly(UserFail.class,

@@ -1,0 +1,69 @@
+package com.revature.planetarium.unittest.api;
+
+import com.revature.planetarium.Main;
+import com.revature.planetarium.entities.Planet;
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+import static io.restassured.RestAssured.given;
+import static io.restassured.RestAssured.when;
+import static org.hamcrest.Matchers.equalTo;
+
+public class PlanetApiTest {
+
+    static String URI = "http://localhost:8080/";
+    String sessionId;
+
+
+    @BeforeAll
+    static void setup(){
+        Main.main(new String[]{
+                "--database-url", "jdbc:sqlite:planetarium.db",
+                "--planetarium-url", "localhost:8080",
+                "--environment", "test"
+        });
+
+        RestAssured.baseURI = URI;
+        when().post("/reset");
+    }
+
+    @BeforeEach
+    void setupEach(){
+        String loginBody = "{\"username\":\"Batman\",\"password\":\"Iamthenight1939\"}";
+        var cookies = given().body(loginBody).when().post("/login").cookies();
+        sessionId = cookies.get("JSESSIONID");
+    }
+
+    @AfterEach
+    void tearDown() {
+        when().post("/logout");
+        when().post("/reset");
+    }
+
+
+    @ParameterizedTest
+    @CsvSource({
+            "j, 201", // Min length name
+            "Happy planet long name-55_281A, 201", // Max length Name
+            "'', 400", // Too small name
+            "Sad planet name too long 123456, 400", // Too large name
+            "Mars, 400" // Non-unique name
+    })
+    void CreatePlanetNameTest(String planetName, int expectedStatus){
+        Planet planet = new Planet(5, planetName, 1);
+        given()
+                .contentType(ContentType.JSON)
+                .body(planet)
+                .cookie("JSESSIONID", sessionId)
+            .when()
+                .post("/planetarium/user/" + 1 + "/planet")
+            .then()
+                .statusCode(expectedStatus);
+
+    }
+}

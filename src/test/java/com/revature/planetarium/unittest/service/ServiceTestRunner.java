@@ -8,8 +8,10 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 
 @Suite
 @SelectClasses({
-        MoonRetrievalTests.class,
-        PlanetServiceTest.class
+@SelectClasses({
+        PlanetServiceTest.class,
+        MoonServiceTests.class,
+        MoonRetrievalTests.class
 })
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty, html:reports/cucumber-report.html, junit:reports/cucumber-report.xml")
 public class ServiceTestRunner {

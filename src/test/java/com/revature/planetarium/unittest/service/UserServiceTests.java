@@ -75,7 +75,7 @@ public class UserServiceTests {
                     .thenThrow(new SQLException("mock"));
         } catch (SQLException ignored) {}
         UserService userService = new UserServiceImp(userDao);
-        Assertions.assertThrowsExactly(SQLException.class,
+        Assertions.assertThrowsExactly(UserFail.class,
                 () -> userService.authenticate(testUser),
                 "Invalid credentials");
     }

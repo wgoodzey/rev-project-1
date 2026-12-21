@@ -1,6 +1,7 @@
 package com.revature.planetarium.unittest.service;
 
 import com.revature.planetarium.entities.User;
+import com.revature.planetarium.exceptions.UserFail;
 import com.revature.planetarium.repository.user.UserDao;
 import com.revature.planetarium.service.user.UserService;
 import com.revature.planetarium.service.user.UserServiceImp;
@@ -28,5 +29,27 @@ public class UserServiceTests {
         UserService userService = new UserServiceImp(userDao);
         String result = userService.createUser(user);
         Assertions.assertEquals("User created successfully", result);
+    }
+
+    @ParameterizedTest
+    @CsvFileSource(resources = "/test-data/users-invalid-usernames.csv")
+    public void createUserInvalidUsername(int id, String username, String password) {
+        User user = new User(0, username, password);
+        UserDao userDao = Mockito.mock(UserDao.class);
+        try {
+            Mockito.when(userDao.findUserByUsername(username))
+                    .thenReturn(Optional.empty());
+        } catch (SQLException ignored) {}
+        UserService userService = new UserServiceImp(userDao);
+        Assertions.assertThrowsExactly(UserFail.class,
+                () -> userService.createUser(user),
+                "Invalid Username");
+        try {
+            Mockito.verify(userDao, Mockito.never()).createUser(user);
+        } catch (SQLException ignored) {}
+    }
+
+    public void createUserAlreadyExists(int id, String username, String password) {
+        User user = new User(0, username, password);
     }
 }

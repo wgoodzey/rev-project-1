@@ -41,9 +41,9 @@ public class UserServiceTests {
                     .thenReturn(Optional.empty());
         } catch (SQLException ignored) {}
         UserService userService = new UserServiceImp(userDao);
-        Assertions.assertThrowsExactly(UserFail.class,
-                () -> userService.createUser(user),
-                "Invalid Username");
+        UserFail e = Assertions.assertThrows(UserFail.class,
+                () -> userService.createUser(user));
+        Assertions.assertEquals("Invalid username", e.getMessage());
         try {
             Mockito.verify(userDao, Mockito.never()).createUser(user);
         } catch (SQLException ignored) {}
@@ -59,9 +59,9 @@ public class UserServiceTests {
                     .thenReturn(Optional.of(new User(id, username, password)));
         } catch (SQLException ignored) {}
         UserService userService = new UserServiceImp(userDao);
-        Assertions.assertThrowsExactly(UserFail.class,
-                () -> userService.createUser(user),
-                "Username taken");
+        UserFail e = Assertions.assertThrows(UserFail.class,
+                () -> userService.createUser(user));
+        Assertions.assertEquals("User already exists", e.getMessage());
         try {
             Mockito.verify(userDao, Mockito.never()).createUser(user);
         } catch (SQLException ignored) {}
@@ -77,8 +77,8 @@ public class UserServiceTests {
                     .thenReturn(Optional.empty());
         } catch (SQLException ignored) {}
         UserService userService = new UserServiceImp(userDao);
-        Assertions.assertThrowsExactly(UserFail.class,
-                () -> userService.createUser(user),
-                "Invalid password");
+        UserFail e = Assertions.assertThrows(UserFail.class,
+                () -> userService.createUser(user));
+        Assertions.assertEquals("Invalid password", e.getMessage());
     }
 }

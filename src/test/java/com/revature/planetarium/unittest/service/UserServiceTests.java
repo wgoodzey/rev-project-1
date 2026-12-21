@@ -32,7 +32,7 @@ public class UserServiceTests {
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = "/test-data/users-invalid-usernames.csv")
+    @CsvFileSource(resources = "/test-data/users-invalid-usernames.csv", numLinesToSkip = 1)
     public void createUserInvalidUsername(int id, String username, String password) {
         User user = new User(0, username, password);
         UserDao userDao = Mockito.mock(UserDao.class);
@@ -49,7 +49,21 @@ public class UserServiceTests {
         } catch (SQLException ignored) {}
     }
 
+    @ParameterizedTest
+    @CsvFileSource(resources = "/test-data/users.csv", numLinesToSkip = 1)
     public void createUserAlreadyExists(int id, String username, String password) {
         User user = new User(0, username, password);
+        UserDao userDao = Mockito.mock(UserDao.class);
+        try {
+            Mockito.when(userDao.findUserByUsername(username))
+                    .thenReturn(Optional.of(new User(id, username, password)));
+        } catch (SQLException ignored) {}
+        UserService userService = new UserServiceImp(userDao);
+        Assertions.assertThrowsExactly(UserFail.class,
+                () -> userService.createUser(user),
+                "Username taken");
+        try {
+            Mockito.verify(userDao, Mockito.never()).createUser(user);
+        } catch (SQLException ignored) {}
     }
 }

@@ -41,9 +41,9 @@ public class UserServiceTests {
                     .thenReturn(Optional.empty());
         } catch (SQLException ignored) {}
         UserService userService = new UserServiceImp(userDao);
-        Assertions.assertThrowsExactly(UserFail.class,
-                () -> userService.authenticate(testUser),
-                "Invalid credentials");
+        UserFail e = Assertions.assertThrows(UserFail.class,
+                () -> userService.authenticate(testUser));
+        Assertions.assertEquals("Invalid credentials", e.getMessage());
     }
 
     @ParameterizedTest
@@ -56,9 +56,9 @@ public class UserServiceTests {
                     .thenReturn(Optional.of(new User(id, username, goodPassword)));
         } catch (SQLException ignored) {}
         UserService userService = new UserServiceImp(userDao);
-        Assertions.assertThrowsExactly(UserFail.class,
-                () -> userService.authenticate(testUser),
-                "Invalid credentials");
+        UserFail e = Assertions.assertThrows(UserFail.class,
+                () -> userService.authenticate(testUser));
+        Assertions.assertEquals("Invalid credentials", e.getMessage());
     }
 
     @ParameterizedTest
@@ -75,8 +75,8 @@ public class UserServiceTests {
                     .thenThrow(new SQLException("mock"));
         } catch (SQLException ignored) {}
         UserService userService = new UserServiceImp(userDao);
-        Assertions.assertThrowsExactly(UserFail.class,
-                () -> userService.authenticate(testUser),
-                "Invalid credentials");
+        UserFail e = Assertions.assertThrows(UserFail.class,
+                () -> userService.authenticate(testUser));
+        Assertions.assertEquals("Invalid credentials", e.getMessage());
     }
 }

@@ -1,9 +1,7 @@
 package com.revature.planetarium.unittest.service;
 
 import com.revature.planetarium.entities.Moon;
-import com.revature.planetarium.entities.Planet;
 import com.revature.planetarium.exceptions.MoonFail;
-import com.revature.planetarium.exceptions.PlanetFail;
 import com.revature.planetarium.repository.moon.MoonDaoImp;
 import com.revature.planetarium.service.moon.MoonServiceImp;
 import org.junit.jupiter.api.Assertions;

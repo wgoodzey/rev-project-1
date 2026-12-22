@@ -1,7 +1,9 @@
 package com.revature.planetarium.unittest.service;
 
 import com.revature.planetarium.entities.Moon;
+import com.revature.planetarium.entities.Planet;
 import com.revature.planetarium.exceptions.MoonFail;
+import com.revature.planetarium.exceptions.PlanetFail;
 import com.revature.planetarium.repository.moon.MoonDaoImp;
 import com.revature.planetarium.service.moon.MoonServiceImp;
 import org.junit.jupiter.api.Assertions;
@@ -64,6 +66,28 @@ public class MoonCreationServiceTest {
     })
     public void createMoon_nameValidation_invalid(String moonName, int planetId) throws SQLException {
         Moon moon = new Moon(0, moonName, planetId);
+
+        MoonFail exception = Assertions.assertThrows(
+                MoonFail.class,
+                () -> moonService.createMoon(moon)
+        );
+
+        Mockito.verify(moonDao, Mockito.never())
+                .createMoon(Mockito.any(Moon.class));
+
+        Assertions.assertEquals(
+                "Invalid moon name",
+                exception.getMessage()
+        );
+    }
+
+    @Test
+    @Tag("create")
+    public void createMoon_nameValidation_duplicateName() throws SQLException {
+        Moon moon = new Moon(0, "someMoon", 1);
+
+        Mockito.when(moonDao.readMoon(Mockito.any(String.class)))
+                .thenReturn(Optional.of(moon));
 
         MoonFail exception = Assertions.assertThrows(
                 MoonFail.class,

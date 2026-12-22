@@ -81,4 +81,18 @@ public class UserServiceTests {
                 () -> userService.createUser(user));
         Assertions.assertEquals("Invalid password", e.getMessage());
     }
+
+    @ParameterizedTest
+    @CsvFileSource(resources = {"/test-data/users.csv", "/test-data/users-invalid-usernames.csv"}, numLinesToSkip = 1)
+    public void createUserThrows(int id, String username, String password) {
+        User user = new User(0, username, password);
+        UserDao userDao = Mockito.mock(UserDao.class);
+        try {
+            Mockito.when(userDao.findUserByUsername(username))
+                    .thenThrow(new SQLException("mock"));
+        } catch (SQLException ignored) {}
+        UserService userService = new UserServiceImp(userDao);
+        Assertions.assertThrows(UserFail.class,
+                () -> userService.createUser(user));
+    }
 }

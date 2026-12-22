@@ -1,5 +1,6 @@
 package com.revature.planetarium.integrationtest.api;
 
+import com.revature.planetarium.Main;
 import com.revature.planetarium.entities.Moon;
 import com.revature.planetarium.exceptions.MoonFail;
 import io.restassured.RestAssured;
@@ -24,6 +25,12 @@ public class MoonTests {
 
     @BeforeAll
     public static void setup() {
+        Main.main(new String[] {
+                "--database-url", "jdbc:sqlite:planetarium.db",
+                "--planetarium-url", "localhost:8080",
+                "--environment", "test"
+        });
+
         RestAssured.baseURI = "http://localhost:8080";
 
         planetarium = "/planetarium";

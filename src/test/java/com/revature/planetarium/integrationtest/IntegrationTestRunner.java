@@ -7,7 +7,7 @@ import org.junit.platform.suite.api.Suite;
 
 import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 
-@Suite(failIfNoTests = false)
+@Suite
 @SelectClasses({MoonTests.class})
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty")
 public class IntegrationTestRunner {

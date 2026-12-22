@@ -2,7 +2,6 @@ package com.revature.planetarium.integrationtest.api;
 
 import com.revature.planetarium.Main;
 import com.revature.planetarium.entities.Moon;
-import com.revature.planetarium.exceptions.MoonFail;
 import io.restassured.RestAssured;
 import io.restassured.filter.log.LogDetail;
 import io.restassured.http.ContentType;
@@ -15,13 +14,12 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Arrays;
 import java.util.Map;
 import java.util.UUID;
 
 public class MoonTests {
     private static String planetarium;
-    private static String cookie;
+    private static String planetariumCookie;
 
     @BeforeAll
     public static void setup() {
@@ -42,7 +40,7 @@ public class MoonTests {
 
         Map<String, String> credentials = Map.of("username", "Batman", "password", "Iamthenight1939");
 
-        cookie = RestAssured.given()
+        planetariumCookie = RestAssured.given()
                 .contentType(ContentType.JSON)
                 .body(credentials)
                 .when()
@@ -59,7 +57,7 @@ public class MoonTests {
         Moon moon = new Moon(0, generateRandomMoonName(), 1);
 
         RestAssured.given()
-                .cookie("JSESSIONID", cookie)
+                .cookie("JSESSIONID", planetariumCookie)
                 .contentType(ContentType.JSON)
                 .body(moon)
                 .when()
@@ -77,7 +75,7 @@ public class MoonTests {
         Moon moon = new Moon(0, generateRandomMoonName(), 1, rawImageBytes);
 
         RestAssured.given()
-                .cookie("JSESSIONID", cookie)
+                .cookie("JSESSIONID", planetariumCookie)
                 .contentType(ContentType.JSON)
                 .body(moon)
                 .when()
@@ -95,7 +93,7 @@ public class MoonTests {
         Moon moon = new Moon(0, generateRandomMoonName(), 1, rawImageBytes);
 
         RestAssured.given()
-                .cookie("JSESSIONID", cookie)
+                .cookie("JSESSIONID", planetariumCookie)
                 .contentType(ContentType.JSON)
                 .body(moon)
                 .when()
@@ -110,7 +108,7 @@ public class MoonTests {
         Moon moon = new Moon(1, "", 1);
 
         RestAssured.given()
-                .cookie("JSESSIONID", cookie)
+                .cookie("JSESSIONID", planetariumCookie)
                 .contentType(ContentType.JSON)
                 .body(moon)
                 .when()
@@ -125,7 +123,7 @@ public class MoonTests {
         Moon moon = new Moon(0, generateRandomMoonName(), 1000);
 
         RestAssured.given()
-                .cookie("JSESSIONID", cookie)
+                .cookie("JSESSIONID", planetariumCookie)
                 .contentType(ContentType.JSON)
                 .body(moon)
                 .when()
@@ -155,7 +153,7 @@ public class MoonTests {
         Moon moon = new Moon(0, uniqueMoonName, 1);
 
         RestAssured.given()
-                .cookie("JSESSIONID", cookie)
+                .cookie("JSESSIONID", planetariumCookie)
                 .contentType(ContentType.JSON)
                 .body(moon)
                 .when()
@@ -164,7 +162,7 @@ public class MoonTests {
                 .statusCode(StatusCode.CREATED.code);
 
         RestAssured.given()
-                .cookie("JSESSIONID", cookie)
+                .cookie("JSESSIONID", planetariumCookie)
                 .when()
                 .delete(planetarium + "/moon/" + uniqueMoonName)
                 .then()
@@ -176,7 +174,7 @@ public class MoonTests {
     @CsvSource({"1000", "invalid_id", "NonExistentMoon"})
     public void deleteMoonDoesNotExist(String invalidId) {
         RestAssured.given()
-                .cookie("JSESSIONID", cookie)
+                .cookie("JSESSIONID", planetariumCookie)
                 .when()
                 .delete(planetarium + "/moon/" + invalidId)
                 .then()
@@ -186,32 +184,32 @@ public class MoonTests {
 
     @Test
     public void deleteMoonNotOwnedByUser() {
-        String otherUser = "User_" + UUID.randomUUID().toString().substring(0, 8);
-        Map<String, String> otherCreds = Map.of("username", otherUser, "password", "Password123");
+        String randomUser = "User_" + UUID.randomUUID().toString().substring(0, 8);
+        Map<String, String> randomUserCredentials = Map.of("username", randomUser, "password", "Password123");
 
         RestAssured.given()
                 .contentType(ContentType.JSON)
-                .body(otherCreds)
+                .body(randomUserCredentials)
                 .when()
                 .post("/register")
                 .then()
                 .statusCode(StatusCode.CREATED.code);
 
-        ExtractableResponse<Response> otherLoginResponse = RestAssured.given()
+        ExtractableResponse<Response> randomUserLoginResponse = RestAssured.given()
                 .contentType(ContentType.JSON)
-                .body(otherCreds)
+                .body(randomUserCredentials)
                 .when()
                 .post("/login")
                 .then()
                 .statusCode(StatusCode.OK.code)
                 .extract();
 
-        String otherCookie = otherLoginResponse.cookie("JSESSIONID");
-        int otherUserId = otherLoginResponse.path("id");
+        String loginCookie = randomUserLoginResponse.cookie("JSESSIONID");
+        int otherUserId = randomUserLoginResponse.path("id");
 
         String otherPlanetName = "Planet_" + UUID.randomUUID().toString().substring(0, 8);
         RestAssured.given()
-                .cookie("JSESSIONID", otherCookie)
+                .cookie("JSESSIONID", loginCookie)
                 .contentType(ContentType.JSON)
                 .body(Map.of("planetName", otherPlanetName, "ownerId", otherUserId))
                 .when()
@@ -220,7 +218,7 @@ public class MoonTests {
                 .statusCode(StatusCode.CREATED.code);
 
         int otherPlanetId = RestAssured.given()
-                .cookie("JSESSIONID", otherCookie)
+                .cookie("JSESSIONID", loginCookie)
                 .when()
                 .get(planetarium + "/user/" + otherUserId + "/planet")
                 .then()
@@ -232,7 +230,7 @@ public class MoonTests {
         Moon otherMoon = new Moon(0, otherMoonName, otherPlanetId);
 
         RestAssured.given()
-                .cookie("JSESSIONID", otherCookie)
+                .cookie("JSESSIONID", loginCookie)
                 .contentType(ContentType.JSON)
                 .body(otherMoon)
                 .when()
@@ -241,7 +239,7 @@ public class MoonTests {
                 .statusCode(StatusCode.CREATED.code);
 
         RestAssured.given()
-                .cookie("JSESSIONID", cookie)
+                .cookie("JSESSIONID", planetariumCookie)
                 .when()
                 .delete(planetarium + "/moon/" + otherMoonName)
                 .then()

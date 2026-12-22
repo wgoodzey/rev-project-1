@@ -1,8 +1,8 @@
 package com.revature.planetarium.unittest.repository;
 
-import com.revature.planetarium.Main;
 import com.revature.planetarium.entities.Moon;
 import com.revature.planetarium.repository.moon.MoonDaoImp;
+import com.revature.planetarium.utility.AppConfig;
 import com.revature.planetarium.utility.test.Utility;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
@@ -22,11 +22,7 @@ public class MoonRetrievalTests {
 
     @BeforeAll
     public static void setup() {
-        Main.main(new String[] {
-                "--database-url", "jdbc:sqlite:planetarium.db",
-                "--planetarium-url", "localhost:8080",
-                "--environment", "test"
-        });
+        AppConfig.DATABASE_URL = "jdbc:sqlite:planetarium.db";
 
         try {
             Utility.resetTestDatabase();

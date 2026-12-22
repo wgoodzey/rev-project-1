@@ -17,7 +17,7 @@ import java.sql.SQLException;
 import java.util.Optional;
 
 
-public class MoonServiceTests {
+public class MoonCreationServiceTests {
 
     private MoonDaoImp moonDao;
     private MoonServiceImp moonService;

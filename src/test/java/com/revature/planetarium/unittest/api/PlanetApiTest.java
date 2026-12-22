@@ -94,4 +94,30 @@ public class PlanetApiTest {
             throw new RuntimeException(e);
         }
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            // All ids are compared to logged in session id
+            //Tests with invalid agains real user
+            "1, 1, 201", // Valid planet and request id
+            "1, 2, 400", // Valid planet id and invalid request id
+            "2, 1, 400", // Invalid planet id and valid request id
+            "2, 2, 400", // Invalid planet and request id
+            //Tests with invalid compared with a user who doesnt exist
+            "1, 3, 400", // Valid planet id and invalid request id
+            "3, 1, 400", // Invalid planet id and valid request id
+            "3, 3, 400", // Invalid planet and request id
+    })
+    void CreatePlanetIdTest(int planetOwner, int requestId, int expectedStatus){
+        Planet planet = new Planet(planetOwner, "planetName", 1);
+        given()
+                .contentType(ContentType.JSON)
+                .body(planet)
+                .cookie("JSESSIONID", sessionId)
+                .when()
+                .post("/planetarium/user/" + requestId + "/planet")
+                .then()
+                .statusCode(expectedStatus);
+
+    }
 }

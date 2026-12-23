@@ -1,6 +1,5 @@
 package com.revature.planetarium.integrationtest.api;
 
-import com.revature.planetarium.Main;
 import io.restassured.RestAssured;
 import io.restassured.filter.log.LogDetail;
 import io.restassured.http.ContentType;
@@ -22,12 +21,6 @@ public class DeletePlanetTests {
 
     @BeforeAll
     public static void setup() {
-        Main.main(new String[] {
-                "--database-url", "jdbc:sqlite:planetarium.db",
-                "--planetarium-url", "localhost:8080",
-                "--environment", "test"
-        });
-
         RestAssured.baseURI = "http://localhost:8080";
 
         planetarium = "/planetarium";

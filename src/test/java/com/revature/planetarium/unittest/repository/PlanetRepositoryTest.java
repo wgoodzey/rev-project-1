@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.SQLException;
+import java.util.List;
 import java.util.Optional;
 
 public class PlanetRepositoryTest {
@@ -46,6 +47,10 @@ public class PlanetRepositoryTest {
         }
     }
 
+
+
+
+    // Create Planet Tests
 
     @ParameterizedTest
     @CsvSource({
@@ -98,6 +103,48 @@ public class PlanetRepositoryTest {
                 Assertions.assertThrows(SQLException.class, () -> planetDao.createPlanet(planet));
             }
         } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // Planet Retrieval Tests
+
+    @ParameterizedTest
+    @CsvSource ({
+            "1, true", // Valid User ID Test
+            "200, false", // Invalid User ID Test
+    })
+    void GetPlanetByUserIdTest(int id, boolean result){
+        try {
+            List<Planet> returned = planetDao.readPlanetsByOwner(id);
+            if (result) {
+                Assertions.assertFalse(returned.isEmpty());
+                Assertions.assertEquals("Earth", returned.getFirst().getPlanetName());
+            }
+            else {
+                Assertions.assertTrue(returned.isEmpty());
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @ParameterizedTest
+    @CsvSource ({
+            "'Earth', true", // Valid Planet Name Test
+            "'planetName', false", // Invalid Planet Name Test
+    })
+    void GetPlanetByNameTest(String planetName, boolean result){
+        try {
+            var returned = planetDao.readPlanet(planetName);
+            if (result) {
+                Assertions.assertTrue(returned.isPresent());
+                Assertions.assertEquals(planetName, returned.get().getPlanetName());
+            }
+            else {
+                Assertions.assertTrue(returned.isEmpty());
+            }
+        } catch (SQLException e) {
             throw new RuntimeException(e);
         }
     }

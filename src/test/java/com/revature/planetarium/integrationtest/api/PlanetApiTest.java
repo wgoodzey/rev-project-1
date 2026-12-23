@@ -1,12 +1,8 @@
 package com.revature.planetarium.integrationtest.api;
 
-import com.revature.planetarium.Main;
 import com.revature.planetarium.entities.Planet;
-import com.revature.planetarium.exceptions.ConfigurationFail;
-import io.javalin.Javalin;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;

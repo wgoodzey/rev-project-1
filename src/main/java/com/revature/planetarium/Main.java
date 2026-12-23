@@ -10,19 +10,22 @@ public class Main {
 
 	public static void main(String[] args) {
 		try {
-			AppConfig.configureAppProperties(args);
-			Javalin app = Javalin.create(config ->{
-				config.bundledPlugins.enableCors(cors -> {
-					cors.addRule(it -> {
-						it.anyHost();
-					});
-				});
-				config.bundledPlugins.enableDevLogging();
-			});
-			PlanetariumSetup.mapRoutes(app);
-			app.start(8080);	
+			Javalin app = createApp(args);
+			app.start(8080);
 		} catch (ConfigurationFail e) {
 			e.printStackTrace();
 		}
+	}
+
+	public static Javalin createApp(String[] args) throws ConfigurationFail {
+		AppConfig.configureAppProperties(args);
+		Javalin app = Javalin.create(config -> {
+			config.bundledPlugins.enableCors(cors -> {
+				cors.addRule(it -> it.anyHost());
+			});
+			config.bundledPlugins.enableDevLogging();
+		});
+		PlanetariumSetup.mapRoutes(app);
+		return app;
 	}
 }

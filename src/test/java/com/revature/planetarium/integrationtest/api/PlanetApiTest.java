@@ -2,8 +2,11 @@ package com.revature.planetarium.integrationtest.api;
 
 import com.revature.planetarium.Main;
 import com.revature.planetarium.entities.Planet;
+import com.revature.planetarium.exceptions.ConfigurationFail;
+import io.javalin.Javalin;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,14 +25,25 @@ public class PlanetApiTest {
     static String URI = "http://localhost:8080/";
     String sessionId;
 
+    private static Javalin app;
 
     @BeforeAll
     static void setup(){
-        Main.main(new String[]{
-                "--database-url", "jdbc:sqlite:planetarium.db",
-                "--planetarium-url", "localhost:8080",
-                "--environment", "test"
-        });
+//        Main.main(new String[]{
+//                "--database-url", "jdbc:sqlite:planetarium.db",
+//                "--planetarium-url", "localhost:8080",
+//                "--environment", "test"
+//        });
+
+        try {
+            app = Main.createApp(new String[]{
+                    "--database-url", "jdbc:sqlite:planetarium.db",
+                    "--planetarium-url", "localhost:8080",
+                    "--environment", "test"
+            });
+        } catch (ConfigurationFail e) {
+            throw new RuntimeException(e);
+        }
 
         RestAssured.baseURI = URI;
         when().post("/reset");
@@ -43,9 +57,14 @@ public class PlanetApiTest {
     }
 
     @AfterEach
-    void tearDown() {
+    void tearDownEach() {
         when().post("/logout");
         when().post("/reset");
+    }
+
+    @AfterAll
+    static void tearDown(){
+        app.stop();
     }
 
 

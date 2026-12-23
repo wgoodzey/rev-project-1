@@ -41,6 +41,7 @@ public class PlanetApiTest {
                     "--planetarium-url", "localhost:8080",
                     "--environment", "test"
             });
+            app.start(8080);
         } catch (ConfigurationFail e) {
             throw new RuntimeException(e);
         }

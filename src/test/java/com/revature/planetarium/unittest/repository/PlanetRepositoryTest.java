@@ -1,8 +1,8 @@
 package com.revature.planetarium.unittest.repository;
 
-import com.revature.planetarium.Main;
 import com.revature.planetarium.entities.Planet;
 import com.revature.planetarium.repository.planet.PlanetDaoImp;
+import com.revature.planetarium.utility.AppConfig;
 import com.revature.planetarium.utility.test.Utility;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
@@ -23,11 +23,7 @@ public class PlanetRepositoryTest {
 
     @BeforeAll
     static void setup(){
-        Main.main(new String[]{
-                "--database-url", "jdbc:sqlite:planetarium.db",
-                "--planetarium-url", "localhost:8080",
-                "--environment", "test"
-        });
+        AppConfig.DATABASE_URL = "jdbc:sqlite:planetarium.db";
 
         try {
             Utility.resetTestDatabase();
@@ -59,6 +55,7 @@ public class PlanetRepositoryTest {
             "Sad planet name too long 123456, 1, 0, false", // Max Length Name Test Invalid
             "Mars, 1, 0, false", // Reserved Planet Name Test
             "planetName, 20, 0, false", // Invalid Owner ID Test
+            //These bottom 2 tests might be unnecessary
             "planetName, 1, 200, false", // Invalid Planet ID Test
             "planetName, 1, 1, false", // Reserved Planet ID Test
     })

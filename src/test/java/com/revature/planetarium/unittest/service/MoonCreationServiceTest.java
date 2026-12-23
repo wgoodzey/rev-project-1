@@ -17,7 +17,7 @@ import java.sql.SQLException;
 import java.util.Optional;
 
 
-public class MoonServiceTests {
+public class MoonCreationServiceTest {
 
     private MoonDaoImp moonDao;
     private MoonServiceImp moonService;
@@ -64,6 +64,28 @@ public class MoonServiceTests {
     })
     public void createMoon_nameValidation_invalid(String moonName, int planetId) throws SQLException {
         Moon moon = new Moon(0, moonName, planetId);
+
+        MoonFail exception = Assertions.assertThrows(
+                MoonFail.class,
+                () -> moonService.createMoon(moon)
+        );
+
+        Mockito.verify(moonDao, Mockito.never())
+                .createMoon(Mockito.any(Moon.class));
+
+        Assertions.assertEquals(
+                "Invalid moon name",
+                exception.getMessage()
+        );
+    }
+
+    @Test
+    @Tag("create")
+    public void createMoon_nameValidation_duplicateName() throws SQLException {
+        Moon moon = new Moon(0, "someMoon", 1);
+
+        Mockito.when(moonDao.readMoon(Mockito.any(String.class)))
+                .thenReturn(Optional.of(moon));
 
         MoonFail exception = Assertions.assertThrows(
                 MoonFail.class,

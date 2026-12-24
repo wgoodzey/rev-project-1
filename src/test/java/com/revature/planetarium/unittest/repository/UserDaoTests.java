@@ -43,10 +43,12 @@ public class UserDaoTests {
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = {"/test-data/users.csv",
-            "/test-data/users-invalid-passwords.csv",
-            "/test-data/users-invalid-usernames.csv"
-    })
+    @CsvFileSource(
+            resources = {"/test-data/users.csv",
+                    "/test-data/users-invalid-passwords.csv",
+                    "/test-data/users-invalid-usernames.csv"},
+            numLinesToSkip = 1
+    )
     public void retrievalFailure(int id, String username, String password) throws SQLException {
         Optional<User> userOptional = userDao.findUserByUsername(username);
         Assertions.assertTrue(userOptional.isEmpty());

@@ -21,7 +21,7 @@ public class UserDaoTests {
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = {"/test-data/users.csv"})
+    @CsvFileSource(resources = {"/test-data/users.csv"}, numLinesToSkip = 1)
     public void createUserSuccess(int id, String username, String password) throws SQLException {
         User user = new User(0, username, password);
         Optional<User> userOptional = userDao.createUser(user);
@@ -41,10 +41,24 @@ public class UserDaoTests {
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = {"/test-data/users-invalid-passwords.csv"})
+    @CsvFileSource(resources = {"/test-data/users-invalid-passwords.csv"}, numLinesToSkip = 1)
     public void createUserInvalidPasswordIdTester(int id, String username, String password) {
         createUserInvalidPassword(0, username, password);
         createUserInvalidPassword(id, username, password);
     }
-    
+
+    public void createUserInvalidUsername(int id, String username, String password) {
+        User user = new User(id, username, password);
+        try {
+            userDao.createUser(user);
+            Assertions.fail("Should have thrown an SQLException");
+        } catch (SQLException ignored) {}
+    }
+
+    @ParameterizedTest
+    @CsvFileSource(resources = {"/test-data/users-invalid-usernames.csv"}, numLinesToSkip = 1)
+    public void createUserInvalidUsernameIdTester(int id, String username, String password) {
+        createUserInvalidUsername(0, username, password);
+        createUserInvalidUsername(id, username, password);
+    }
 }

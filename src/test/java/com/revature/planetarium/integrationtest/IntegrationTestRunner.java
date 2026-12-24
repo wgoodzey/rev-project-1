@@ -3,6 +3,7 @@ package com.revature.planetarium.integrationtest;
 import com.revature.planetarium.Main;
 import com.revature.planetarium.exceptions.ConfigurationFail;
 import com.revature.planetarium.integrationtest.api.DeletePlanetTests;
+import com.revature.planetarium.integrationtest.api.LoginApiTest;
 import com.revature.planetarium.integrationtest.api.MoonTests;
 import io.javalin.Javalin;
 import org.junit.platform.suite.api.*;
@@ -15,6 +16,7 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
         PlanetApiTest.class,
         MoonTests.class,
         DeletePlanetTests.class,
+        LoginApiTest.class
 })
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty")
 public class IntegrationTestRunner {

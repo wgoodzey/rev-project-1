@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.sql.SQLException;
 import java.util.Optional;
@@ -16,7 +17,7 @@ public class UserDaoTests {
     private static UserDao userDao;
 
     @BeforeEach
-    public static void setup() {
+    public void setup() {
         userDao = new UserDaoImp();
     }
 
@@ -47,7 +48,7 @@ public class UserDaoTests {
         createUserInvalidPassword(id, username, password);
     }
 
-    public void createUserInvalidUsername(int id, String username, String password) {
+    private void createUserInvalidUsername(int id, String username, String password) {
         User user = new User(id, username, password);
         try {
             userDao.createUser(user);
@@ -60,5 +61,23 @@ public class UserDaoTests {
     public void createUserInvalidUsernameIdTester(int id, String username, String password) {
         createUserInvalidUsername(0, username, password);
         createUserInvalidUsername(id, username, password);
+    }
+
+    private void createUserAlreadyExists(int id, String username, String password) {
+        User user = new User(id, username, password);
+        try {
+            userDao.createUser(user);
+            Assertions.fail("Should have thrown an SQLException");
+        } catch (SQLException ignored) {}
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "1,Superman,Iamop1938",
+            "2,Batman,Iamthenight1939"
+    })
+    public void createUserAlreadyExistsIdTester(int id, String username, String password) {
+        createUserAlreadyExists(0, username, password);
+        createUserAlreadyExists(id, username, password);
     }
 }

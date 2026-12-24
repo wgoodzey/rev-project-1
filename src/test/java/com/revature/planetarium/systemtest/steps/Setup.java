@@ -1,6 +1,7 @@
 package com.revature.planetarium.systemtest.steps;
 
 import com.revature.planetarium.Main;
+import com.revature.planetarium.exceptions.ConfigurationFail;
 import com.revature.planetarium.utility.test.Utility;
 import com.revature.planetarium.systemtest.pom.Dashboard;
 import com.revature.planetarium.systemtest.pom.LoginPOM;
@@ -14,12 +15,13 @@ import static com.revature.planetarium.systemtest.SystemTestRunner.*;
 
 public class Setup {
     @BeforeAll
-    public static void setup() throws IOException {
-        Main.main(new String[]{
-                "--database-url", "jdbc:sqlite:planetarium.db",
-                "--planetarium-url", "localhost:8080",
-                "--environment", "test"
+    public static void setup() throws IOException, ConfigurationFail {
+        app = Main.createApp(new String[] {
+            "--database-url", "jdbc:sqlite:planetarium.db",
+            "--planetarium-url", "localhost:8080",
+            "--environment", "test"
         });
+        app.start(8080);
         Utility.resetTestDatabase();
 
         driver = new ChromeDriver();

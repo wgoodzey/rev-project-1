@@ -3,6 +3,9 @@ package com.revature.planetarium.systemtest;
 import com.revature.planetarium.systemtest.pom.Dashboard;
 import com.revature.planetarium.systemtest.pom.LoginPOM;
 import com.revature.planetarium.systemtest.pom.Registration;
+
+import io.javalin.Javalin;
+
 import org.junit.platform.suite.api.*;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -22,4 +25,6 @@ public class SystemTestRunner {
     public static LoginPOM loginPage;
     public static Registration registrationPage;
     public static int screenshotCount;
+
+    public static Javalin app;
 }

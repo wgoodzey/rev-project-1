@@ -12,13 +12,16 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 import static com.revature.planetarium.systemtest.SystemTestRunner.*;
-import static com.revature.planetarium.systemtest.SystemTestRunner.driver;
 
 public class Teardown {
     @AfterAll
     public static void teardown() {
         if (driver != null) {
             driver.quit();
+        }
+
+        if (app != null) {
+            app.stop();
         }
     }
 

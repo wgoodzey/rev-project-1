@@ -9,6 +9,7 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 @Suite
 @SelectClasses({
         PlanetRepositoryTest.class,
+        MoonCreationRepositoryTest.class,
         MoonRetrievalTests.class,
         UserDaoTests.class
 })

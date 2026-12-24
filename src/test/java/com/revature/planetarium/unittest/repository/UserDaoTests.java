@@ -3,12 +3,16 @@ package com.revature.planetarium.unittest.repository;
 import com.revature.planetarium.entities.User;
 import com.revature.planetarium.repository.user.UserDao;
 import com.revature.planetarium.repository.user.UserDaoImp;
+import com.revature.planetarium.utility.AppConfig;
+import com.revature.planetarium.utility.test.Utility;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Optional;
 
@@ -16,9 +20,15 @@ public class UserDaoTests {
 
     private static UserDao userDao;
 
-    @BeforeEach
-    public void setup() {
+    @BeforeAll
+    public static void setup() {
+        AppConfig.DATABASE_URL = "jdbc:sqlite:planetarium.db";
         userDao = new UserDaoImp();
+    }
+
+    @BeforeEach
+    public void beforeEach() throws IOException {
+        Utility.resetTestDatabase();
     }
 
     @ParameterizedTest

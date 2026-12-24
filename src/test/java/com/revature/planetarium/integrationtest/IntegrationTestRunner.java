@@ -6,19 +6,24 @@ import com.revature.planetarium.integrationtest.api.DeletePlanetTests;
 import com.revature.planetarium.integrationtest.api.MoonTests;
 import io.javalin.Javalin;
 import org.junit.platform.suite.api.*;
+import com.revature.planetarium.integrationtest.api.PlanetApiTest;
 
 import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 
 @Suite(failIfNoTests = false)
-@SelectClasses({MoonTests.class, DeletePlanetTests.class})
+@SelectClasses({
+        PlanetApiTest.class,
+        MoonTests.class,
+        DeletePlanetTests.class,
+})
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty")
 public class IntegrationTestRunner {
     static Javalin app;
 
     @BeforeSuite
-    static void setup() {
+    static void setup(){
         try {
-            app = Main.createApp(new String[] {
+            app = Main.createApp(new String[]{
                     "--database-url", "jdbc:sqlite:planetarium.db",
                     "--planetarium-url", "localhost:8080",
                     "--environment", "test"
@@ -30,7 +35,7 @@ public class IntegrationTestRunner {
     }
 
     @AfterSuite
-    static void teardown() {
+    static void tearDown(){
         if (app != null) {
             app.stop();
         }

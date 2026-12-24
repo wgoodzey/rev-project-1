@@ -12,8 +12,8 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 @Suite
 @SelectClasses({
         SystemTestRunner.class,
-        UnitTestRunner.class,
         IntegrationTestRunner.class,
+        UnitTestRunner.class
 })
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty, html:reports/cucumber-report.html, junit:reports/cucumber-report.xml")
 public class TestRunner {

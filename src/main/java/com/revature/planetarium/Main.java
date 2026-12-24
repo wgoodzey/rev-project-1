@@ -17,15 +17,15 @@ public class Main {
 		}
 	}
 
-	public static Javalin createApp(String[] args) throws ConfigurationFail {
-		AppConfig.configureAppProperties(args);
-		Javalin app = Javalin.create(config -> {
-			config.bundledPlugins.enableCors(cors -> {
-				cors.addRule(it -> it.anyHost());
-			});
-			config.bundledPlugins.enableDevLogging();
-		});
-		PlanetariumSetup.mapRoutes(app);
-		return app;
-	}
+    public static Javalin createApp(String[] args) throws ConfigurationFail {
+        AppConfig.configureAppProperties(args);
+        Javalin app = Javalin.create(config -> {
+            config.bundledPlugins.enableCors(cors -> {
+                cors.addRule(it -> it.anyHost());
+            });
+            config.bundledPlugins.enableDevLogging();
+        });
+        PlanetariumSetup.mapRoutes(app);
+        return app;
+    }
 }

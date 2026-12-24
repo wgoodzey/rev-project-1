@@ -2,15 +2,19 @@ package com.revature.planetarium.integrationtest;
 
 import com.revature.planetarium.Main;
 import com.revature.planetarium.exceptions.ConfigurationFail;
-import com.revature.planetarium.integrationtest.api.PlanetApiTest;
+import com.revature.planetarium.integrationtest.api.DeletePlanetTests;
+import com.revature.planetarium.integrationtest.api.MoonTests;
 import io.javalin.Javalin;
 import org.junit.platform.suite.api.*;
+import com.revature.planetarium.integrationtest.api.PlanetApiTest;
 
 import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 
 @Suite(failIfNoTests = false)
 @SelectClasses({
         PlanetApiTest.class,
+        MoonTests.class,
+        DeletePlanetTests.class,
 })
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty")
 public class IntegrationTestRunner {

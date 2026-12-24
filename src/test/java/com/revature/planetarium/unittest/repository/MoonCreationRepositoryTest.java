@@ -47,12 +47,12 @@ public class MoonCreationRepositoryTest {
 
     @ParameterizedTest
     @CsvSource({
-            "j, 1, true", // Min Length Name Test Valid
-            "Happy moon long name-55_281A, 1, true", // Max Length Name Test Valid
-            "'', 1, false", // Min Length Name Test Invalid
-            "Sad moon name too long 123456, 1, false", // Max Length Name Test Invalid
-            "Mars, 1, false", // Reserved Moon Name Test
-            "moonName, 20, false", // Invalid Owner ID Test
+            "a, 1, true",
+            "123456789123456789123456789123, 1, true",
+            "'', 1, false",
+            "123456789123456789123456789123laksdjflk, 1, false",
+            "Luna, 1, false",
+            "randomMoonName, 20, false",
     })
     void createMoonNoImageTest(String moonName, int ownerId, boolean happyPath){
         Moon moon = new Moon(0, moonName, ownerId);
@@ -60,7 +60,11 @@ public class MoonCreationRepositoryTest {
         try {
             if (happyPath){
                     Optional<Moon> result = moonDao.createMoon(moon);
-                    Assertions.assertTrue(result.isPresent());
+                    Assertions.assertTrue(
+                            result.isPresent(),
+                            "Expected moon creation to succeed with valid moonName: '" + moonName
+                            + "', ownerId: "+ ownerId + ", but creation failed."
+                    );
                     Assertions.assertEquals(moon, result.get());
             }
             else {
@@ -73,10 +77,10 @@ public class MoonCreationRepositoryTest {
 
     @ParameterizedTest
     @CsvSource({
-            "moonName, 1, valid_icon.png, true", // Valid PNG Test
-            "moonName, 1, valid_photo.jpeg, true", // Valid JPEG Test
-            "moonName, 1, animated.gif, false", // Invalid GIF Test
-            "moonName, 1, document.txt, true", // Invalid TXT Test
+            "randomMoonName, 1, valid_icon.png, true",
+            "randomMoonName, 1, valid_photo.jpeg, true",
+            "randomMoonName, 1, animated.gif, false",
+            "randomMoonName, 1, document.txt, true",
     })
     void createMoonImageTest(String moonName, int ownerId, String imageFileName, boolean happyPath){
         Path imagePath = Path.of("src/test/resources/images/" + imageFileName);
@@ -86,7 +90,13 @@ public class MoonCreationRepositoryTest {
 
             if (happyPath){
                 Optional<Moon> result = moonDao.createMoon(moon);
-                Assertions.assertTrue(result.isPresent());
+                Assertions.assertTrue(
+                        result.isPresent(),
+                        "Expected moon creation to succeed with valid moonName: '" + moonName
+                                + "', ownerId: " + ownerId
+                                + ", imageFile: " + imageFileName
+                                + ", but creation failed."
+                );
                 Assertions.assertEquals(moon, result.get());
             }
             else {

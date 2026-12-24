@@ -32,9 +32,19 @@ public class UserDaoTests {
         Assertions.assertEquals(password, newUser.getPassword());
     }
 
-    public void createUserInvalidPassword(int id, String username, String password) {
+    private void createUserInvalidPassword(int id, String username, String password) {
         User user = new User(id, username, password);
-        SQLException e = Assertions.assertThrows(SQLException.class, userDao.createUser(user));
-
+        try {
+            userDao.createUser(user);
+            Assertions.fail("Should have thrown an SQLException");
+        } catch (SQLException ignored) {}
     }
+
+    @ParameterizedTest
+    @CsvFileSource(resources = {"/test-data/users-invalid-passwords.csv"})
+    public void createUserInvalidPasswordIdTester(int id, String username, String password) {
+        createUserInvalidPassword(0, username, password);
+        createUserInvalidPassword(id, username, password);
+    }
+    
 }

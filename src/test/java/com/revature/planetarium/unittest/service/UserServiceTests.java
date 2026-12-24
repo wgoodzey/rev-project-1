@@ -79,4 +79,85 @@ public class UserServiceTests {
                 () -> userService.authenticate(testUser));
         Assertions.assertEquals("Invalid credentials", e.getMessage());
     }
+    
+    @ParameterizedTest
+    @CsvFileSource(resources = {"/test-data/users.csv"}, numLinesToSkip = 1)
+    public void createUserSuccess(int id, String username, String password) {
+        User user = new User(0, username, password);
+        UserDao userDao = Mockito.mock(UserDao.class);
+        try {
+            Mockito.when(userDao.findUserByUsername(username))
+                    .thenReturn(Optional.empty());
+            Mockito.when(userDao.createUser(user))
+                    .thenReturn(Optional.of(new User(id, username, password)));
+        } catch (SQLException ignored) {}
+        UserService userService = new UserServiceImp(userDao);
+        String result = userService.createUser(user);
+        Assertions.assertEquals("User created successfully", result);
+    }
+
+    @ParameterizedTest
+    @CsvFileSource(resources = "/test-data/users-invalid-usernames.csv", numLinesToSkip = 1)
+    public void createUserInvalidUsername(int id, String username, String password) {
+        User user = new User(0, username, password);
+        UserDao userDao = Mockito.mock(UserDao.class);
+        try {
+            Mockito.when(userDao.findUserByUsername(username))
+                    .thenReturn(Optional.empty());
+        } catch (SQLException ignored) {}
+        UserService userService = new UserServiceImp(userDao);
+        UserFail e = Assertions.assertThrows(UserFail.class,
+                () -> userService.createUser(user));
+        Assertions.assertEquals("Invalid username", e.getMessage());
+        try {
+            Mockito.verify(userDao, Mockito.never()).createUser(user);
+        } catch (SQLException ignored) {}
+    }
+
+    @ParameterizedTest
+    @CsvFileSource(resources = "/test-data/users.csv", numLinesToSkip = 1)
+    public void createUserAlreadyExists(int id, String username, String password) {
+        User user = new User(0, username, password);
+        UserDao userDao = Mockito.mock(UserDao.class);
+        try {
+            Mockito.when(userDao.findUserByUsername(username))
+                    .thenReturn(Optional.of(new User(id, username, password)));
+        } catch (SQLException ignored) {}
+        UserService userService = new UserServiceImp(userDao);
+        UserFail e = Assertions.assertThrows(UserFail.class,
+                () -> userService.createUser(user));
+        Assertions.assertEquals("User already exists", e.getMessage());
+        try {
+            Mockito.verify(userDao, Mockito.never()).createUser(user);
+        } catch (SQLException ignored) {}
+    }
+
+    @ParameterizedTest
+    @CsvFileSource(resources = "/test-data/users-invalid-passwords.csv", numLinesToSkip = 1)
+    public void createUserInvalidPassword(int id, String username, String password) {
+        User user = new User(0, username, password);
+        UserDao userDao = Mockito.mock(UserDao.class);
+        try {
+            Mockito.when(userDao.findUserByUsername(username))
+                    .thenReturn(Optional.empty());
+        } catch (SQLException ignored) {}
+        UserService userService = new UserServiceImp(userDao);
+        UserFail e = Assertions.assertThrows(UserFail.class,
+                () -> userService.createUser(user));
+        Assertions.assertEquals("Invalid password", e.getMessage());
+    }
+
+    @ParameterizedTest
+    @CsvFileSource(resources = {"/test-data/users.csv", "/test-data/users-invalid-usernames.csv"}, numLinesToSkip = 1)
+    public void createUserThrows(int id, String username, String password) {
+        User user = new User(0, username, password);
+        UserDao userDao = Mockito.mock(UserDao.class);
+        try {
+            Mockito.when(userDao.findUserByUsername(username))
+                    .thenThrow(new SQLException("mock"));
+        } catch (SQLException ignored) {}
+        UserService userService = new UserServiceImp(userDao);
+        Assertions.assertThrows(UserFail.class,
+                () -> userService.createUser(user));
+    }
 }

@@ -10,7 +10,8 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
 @SelectClasses({
         PlanetRepositoryTest.class,
         MoonRetrievalTests.class,
-        MoonCreationRepositoryTest.class
+        MoonCreationRepositoryTest.class,
+        MoonDeletionRepositoryTest.class
 })
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty, html:reports/cucumber-report.html, junit:reports/cucumber-report.xml")
 public class RepositoryTestRunner {

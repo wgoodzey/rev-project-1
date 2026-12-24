@@ -23,7 +23,7 @@ public class MoonCreationServiceTest {
     private MoonServiceImp moonService;
 
     @BeforeEach
-    public void setup(){
+    public void setup() {
         moonDao = Mockito.mock(MoonDaoImp.class);
         moonService = new MoonServiceImp(moonDao);
     }
@@ -111,12 +111,12 @@ public class MoonCreationServiceTest {
         byte[] imageBytes;
         if (imageType.equals("png")) {
             // Bytes for valid png
-            imageBytes = new byte[] {
+            imageBytes = new byte[]{
                     (byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A
             };
         } else {
             // Bytes for valid jpeg
-            imageBytes = new byte[] {
+            imageBytes = new byte[]{
                     (byte) 0xFF, (byte) 0xD8, (byte) 0xFF, (byte) 0xE0
             };
         }
@@ -202,5 +202,41 @@ public class MoonCreationServiceTest {
                 "Failed to create moon",
                 exception.getMessage()
         );
+    }
+
+    @Test
+    @Tag("delete")
+    public void deleteMoon_existingMoon_returnsTrue() throws SQLException {
+        Mockito.when(moonDao.deleteMoon("uniqueMoon")).thenReturn(true);
+
+        Assertions.assertTrue(moonService.deleteMoon("uniqueMoon"));
+
+        Mockito.verify(moonDao).deleteMoon("uniqueMoon");
+    }
+
+    @Test
+    @Tag("delete")
+    public void deleteMoon_nonexistentMoon_throwsMoonFail() throws SQLException {
+        Mockito.when(moonDao.deleteMoon("fakeMoon")).thenReturn(false);
+
+        MoonFail exception = Assertions.assertThrows(
+                MoonFail.class,
+                () -> moonService.deleteMoon("fakeMoon")
+        );
+
+        Assertions.assertEquals("Could not delete the moon", exception.getMessage());
+    }
+
+    @Test
+    @Tag("delete")
+    public void deleteMoon_databaseError_throwsMoonFail() throws SQLException {
+        Mockito.when(moonDao.deleteMoon("uniqueMoon")).thenThrow(new SQLException("Database error"));
+
+        MoonFail exception = Assertions.assertThrows(
+                MoonFail.class,
+                () -> moonService.deleteMoon("uniqueMoon")
+        );
+
+        Assertions.assertEquals("Moon delete failed, please try again", exception.getMessage());
     }
 }

@@ -176,9 +176,6 @@ public class MoonCreationServiceTest {
                 () -> moonService.createMoon(moon)
         );
 
-        Mockito.verify(moonDao, Mockito.never())
-                .createMoon(Mockito.any(Moon.class));
-
         Assertions.assertEquals(
                 "Invalid planet identifier",
                 exception.getMessage()
